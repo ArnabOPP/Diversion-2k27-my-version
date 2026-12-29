@@ -339,11 +339,6 @@
   mask-image: none;
 }
 
-/* after the Hacker's Guide card (navy) */
-.about--hall:not(.partners) {
-  --from: #21264d;
-}
-
 /* after a purple schedule section */
 .about--from-purple {
   --from: #54315b;

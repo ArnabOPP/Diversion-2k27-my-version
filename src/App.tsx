@@ -61,23 +61,21 @@ export default function App() {
         <About />
         {/* 3 Venue */}
         <About id="about-2" last />
-        {/* 4 Hacker's guide */}
-        <Visit id="visit-2" content="schedule" />
-        {/* 5 Achievements */}
+        {/* 4 Achievements */}
         <About id="about-3" last content="hall" />
-        {/* 6 Prizes */}
+        {/* 5 Prizes */}
         <Prizes />
-        {/* 7 Organizers */}
+        {/* 6 Organizers */}
         <Visit id="visit-3" content="team" />
-        {/* 8 Schedule */}
+        {/* 7 Schedule */}
         <Schedule />
-        {/* 9 Community partners */}
+        {/* 8 Community partners */}
         <Partners id="about-4" fromPurple />
-        {/* 10 Contact */}
+        {/* 9 Contact */}
         <Schedule id="contact" variant="contact" />
-        {/* 11 FAQ */}
+        {/* 10 FAQ */}
         <Faq id="faq" />
-        {/* 12 Footer */}
+        {/* 11 Footer */}
         <section className="about about--last closing">
           <Footer />
         </section>
