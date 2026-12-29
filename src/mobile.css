@@ -156,19 +156,6 @@
   .partners__tier--silver .partners__grid {
     grid-template-columns: repeat(2, 1fr) !important;
   }
-
-  /* ---------- Closing screen and footer ---------- */
-  .coming__text {
-    font-size: 10.5vw;
-  }
-
-  .coming__logo {
-    width: 30vw;
-  }
-
-  .footer__legal p {
-    font-size: 0.78rem;
-  }
 }
 
 @media (max-width: 800px) {

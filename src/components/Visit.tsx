@@ -2,7 +2,7 @@ import './Visit.css'
 
 const asset = (name: string) => encodeURI(`/${name}`)
 
-// Text for each use of this section (the card after the video, and the hacker's guide after the schedule)
+// Text for each use of this section (the City of Joy card, and the hacker's guide after the schedule)
 const DEFAULT_PHOTO = 'Scroll Down (15).png'
 
 const COPY: Record<string, {
@@ -63,16 +63,14 @@ const COPY: Record<string, {
 interface VisitProps {
   id?: string
   after?: 'about' | 'schedule' | 'visit' // what comes before it: how its top blends in (dark, purple, or the card's own navy)
-  videoNext?: boolean // a scrub video follows: leave empty space below for it to emerge from
-  end?: boolean // the last section of the page: normal space below instead of the room left for a video
   content?: 'about' | 'schedule' | 'team' | 'prizes' // which text to show
 }
 
-export default function Visit({ id = 'visit', after = 'about', videoNext = false, end = false, content = 'about' }: VisitProps) {
+export default function Visit({ id = 'visit', after = 'about', content = 'about' }: VisitProps) {
   const copy = COPY[content]
 
   return (
-    <section id={id} className={`visit${after === 'schedule' ? ' visit--last' : ''}${after === 'visit' ? ' visit--flat' : ''}${videoNext ? ' visit--video-next' : ''}${end ? ' visit--end' : ''}${content === 'team' ? ' visit--team' : ''}${content === 'schedule' ? ' visit--guide' : ''}`}>
+    <section id={id} className={`visit${after === 'schedule' ? ' visit--last' : ''}${after === 'visit' ? ' visit--flat' : ''}${content === 'team' ? ' visit--team' : ''}${content === 'schedule' ? ' visit--guide' : ''}`}>
       <div className="visit__content">
         <header className="visit__header">
           <div className="visit__logo" aria-label={`${copy.logoTop} ${copy.logoMain}`}>

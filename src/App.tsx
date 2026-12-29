@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react'
 import About from '@/components/About'
-import Coming from '@/components/Coming'
 import Faq from '@/components/Faq'
+import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Partners from '@/components/Partners'
 import Prizes from '@/components/Prizes'
 import Schedule from '@/components/Schedule'
-import ScrubVideo from '@/components/ScrubVideo'
 import Visit from '@/components/Visit'
-import ScrollVideo from '@/components/ScrollVideo'
+import HeroStory from '@/components/HeroStory'
 import Start from '@/components/Start'
 
 const START_HOLD_MS = 5000
@@ -55,42 +54,33 @@ export default function App() {
   return (
     <>
       <div className={isStart ? 'hero-wait' : 'zoom-in'}>
-        <ScrollVideo>
+        <HeroStory>
           <Hero />
-        </ScrollVideo>
+        </HeroStory>
         {/* 2 About */}
         <About />
-        <ScrubVideo src="/video%203%20scrub.mp4" />
         {/* 3 Venue */}
         <About id="about-2" last />
         {/* 4 Hacker's guide */}
-        <Visit id="visit-2" content="schedule" videoNext />
-        <ScrubVideo src="/video%209%20scrub.mp4" />
+        <Visit id="visit-2" content="schedule" />
         {/* 5 Achievements */}
         <About id="about-3" last content="hall" />
-        <div className="video-gap video-gap--dark" aria-hidden="true" />
-        <ScrubVideo src="/video%208%20scrub.mp4" />
         {/* 6 Prizes */}
         <Prizes />
         {/* 7 Organizers */}
-        <Visit id="visit-3" content="team" videoNext />
-        <ScrubVideo src="/video%2015%20scrub.mp4" />
+        <Visit id="visit-3" content="team" />
         {/* 8 Schedule */}
         <Schedule />
         {/* 9 Community partners */}
-        <div className="video-gap" aria-hidden="true" />
-        <ScrubVideo src="/video%2012%20scrub.mp4" />
-        <Partners id="about-4" />
+        <Partners id="about-4" fromPurple />
         {/* 10 Contact */}
         <Schedule id="contact" variant="contact" />
-        <div className="video-gap" aria-hidden="true" />
-        <ScrubVideo src="/video%2013%20scrub.mp4" />
         {/* 11 FAQ */}
         <Faq id="faq" />
-        <div className="video-gap video-gap--dark" aria-hidden="true" />
-        <ScrubVideo src="/video%2014%20scrub.mp4" />
-        {/* 12 Closing screen and footer */}
-        <Coming />
+        {/* 12 Footer */}
+        <section className="about about--last closing">
+          <Footer />
+        </section>
         <Header />
       </div>
       {isStart ? (

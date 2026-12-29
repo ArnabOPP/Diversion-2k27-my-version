@@ -1,0 +1,175 @@
+/* Tall section: hero and storyboard stay pinned while scrolling through it.
+   Height = 1 viewport (pinned) + 0.8 (cross-fade) + 2.8 (three numbers) + 1 (next section slides over) */
+.hero-story {
+  position: relative;
+  height: 560vh;
+  background: #000;
+}
+
+.hero-story__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-story__layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.hero-story__layer--story {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-story__visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal halves */
+  align-items: center;
+  color: #f1e9fb;
+  background: linear-gradient(180deg, #101022 0%, #0a0815 100%); /* the dark purple at the top of the footer */
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ---------- The pill and the numbers rolling through it ---------- */
+.hero-story__pill {
+  --h: min(21vw, 46vh);
+  position: relative;
+  justify-self: center;
+  width: calc(var(--h) * 1.95);
+  height: var(--h);
+  overflow: hidden;
+  border-radius: 999px;
+  /* frosted glass, lit from the bottom left, with a bright rim */
+  background:
+    radial-gradient(90% 100% at 8% 108%, rgb(214 178 222 / 0.45), transparent 65%),
+    linear-gradient(160deg, rgb(190 160 255 / 0.24), rgb(150 120 220 / 0.14));
+  border: 1px solid rgb(235 205 255 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 235 255 / 0.5),
+    0 1.5rem 5rem rgb(10 3 35 / 0.45);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  will-change: transform;
+}
+
+.hero-story__drum {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--h) * 2.5);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%);
+}
+
+.hero-story__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-bottom: calc(var(--h) * 0.09); /* Pricedown sits low in its line box; this centres it by eye */
+  color: #f6efff;
+  text-shadow: 0 0.04em 0.3em rgb(30 6 66 / 0.45);
+  font: 400 calc(var(--h) * 0.66) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* until the script has positioned them, show only the first number and caption, never all of them on top of each other */
+.hero-story__value ~ .hero-story__value,
+.hero-story__caption ~ .hero-story__caption {
+  opacity: 0;
+}
+
+/* ---------- The words ---------- */
+/* children share one grid cell, so they swap in place */
+.hero-story__stack {
+  position: relative;
+  display: grid;
+}
+
+.hero-story__stack > * {
+  grid-area: 1 / 1;
+  will-change: transform, opacity;
+}
+
+.hero-story__captions {
+  align-items: center;
+  padding-left: clamp(1.25rem, 4vw, 5rem);
+  padding-right: 1.5rem;
+}
+
+.hero-story__caption strong {
+  display: block;
+  font: 400 clamp(2.4rem, 6.4vw, 7.5rem) / 1.05 'Pricedown', 'Bowlby One', Impact, sans-serif;
+}
+
+.hero-story__caption p {
+  max-width: 24ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.15rem, 2.4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hero-story__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Phones: too narrow to sit side by side, so the halves stack: words on top, counter underneath */
+@media (max-width: 800px) {
+  .hero-story__visual {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero-story__captions {
+    align-self: end;
+    justify-items: center;
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  .hero-story__pill {
+    --h: min(43vw, 30vh);
+    align-self: start;
+    margin-top: 1.5rem;
+  }
+
+  .hero-story__caption strong {
+    font-size: min(12vw, 4rem);
+  }
+
+  .hero-story__caption p {
+    margin-inline: auto;
+    font-size: 1.35rem;
+  }
+}
+
+/* Side by side (not on phones): the counter takes the left half, the words the right */
+@media (min-width: 801px) {
+  .hero-story__pill,
+  .hero-story__captions {
+    grid-row: 1;
+  }
+
+  .hero-story__pill {
+    grid-column: 1;
+  }
+
+  .hero-story__captions {
+    grid-column: 2;
+  }
+}

@@ -3,17 +3,17 @@
 .about {
   position: relative;
   z-index: 2;
-  margin-top: -100vh; /* slides up over the pinned video like a curtain */
-  padding: max(7.5rem, 16vh) clamp(1.25rem, 5vw, 4rem) 112vh; /* top clears the fixed header logo; the empty bottom: first 12vh is plain space, the last 100vh is where the next video fades in (matches its margin-top) */
+  margin-top: -100vh; /* slides up over the pinned hero storyboard like a curtain */
+  padding: max(7.5rem, 16vh) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 8vh, 6rem); /* top clears the fixed header logo */
   color: #fff;
   font-family: 'DM Sans', system-ui, sans-serif;
 }
 
-/* Second copy, after the scrub video: slides up over the pinned video (above it) and has normal bottom space */
+/* Later copies sit directly under the section before them */
 .about--last {
+  --from: #0c0d1c; /* colour the section above ends in */
   z-index: 4;
-  margin-top: -80vh; /* overlaps a bit less of the video than the first About did (-100vh); more negative = comes up earlier */
-  padding-bottom: clamp(3rem, 8vh, 6rem);
+  margin-top: 0;
 }
 
 /* The second copy is centred (the first stays right-aligned) */
@@ -27,7 +27,7 @@
   white-space: pre; /* never wrap: each written line stays on one line */
 }
 
-/* One continuous gradient, faded in from transparent with a mask: the title sits over the video at first
+/* One continuous gradient, faded in from transparent with a mask: the title sits over the storyboard at first
    and the dark colour comes in over the first viewport. (Two stacked gradients left a visible seam.) */
 .about::before {
   content: '';
@@ -330,19 +330,21 @@
   to { opacity: 1; }
 }
 
-/* Sections that follow something other than a video sit directly under it (no slide-over, no overlap) */
-.about--flush {
-  margin-top: 0;
-}
-
-.about--flush::before {
+/* No fade-in mask on these: they start in the colour above and blend into the dark */
+.about--last::before {
+  background:
+    linear-gradient(to bottom, var(--from) 0, transparent 70vh),
+    linear-gradient(189deg, #1e1e37 0%, #151528 50%, #0c0d1c 100%);
   -webkit-mask-image: none;
   mask-image: none;
 }
 
-/* ...and when that something ends in the schedule's purple, start from that purple and fade into the dark */
-.about--from-purple::before {
-  background:
-    linear-gradient(to bottom, #54315b 0, rgb(84 49 91 / 0) 70vh),
-    linear-gradient(189deg, #1e1e37 0%, #151528 50%, #0c0d1c 100%);
+/* after the Hacker's Guide card (navy) */
+.about--hall:not(.partners) {
+  --from: #21264d;
+}
+
+/* after a purple schedule section */
+.about--from-purple {
+  --from: #54315b;
 }

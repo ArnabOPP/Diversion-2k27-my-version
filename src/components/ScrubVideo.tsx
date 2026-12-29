@@ -11,16 +11,18 @@ const ease = (t: number) => t * t * (3 - 2 * t)
 
 interface Props {
   src: string // an all-intra encode scrubs smoothly (see the scroll-video memory note)
+  src4k?: string // optional 4K version, used on screens wider than a phone
 }
 
 // Pins a video to the screen and plays it as the section is scrolled through
-export default function ScrubVideo({ src }: Props) {
+export default function ScrubVideo({ src, src4k }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   // On phones the (large) videos only start loading when the section is within a couple of screens of the
   // viewport, to save mobile data. Everywhere else they load straight away, as before.
-  const [near, setNear] = useState(() => !window.matchMedia('(max-width: 800px)').matches)
+  const [isPhone] = useState(() => window.matchMedia('(max-width: 800px)').matches)
+  const [near, setNear] = useState(!isPhone)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -75,7 +77,7 @@ export default function ScrubVideo({ src }: Props) {
         <video
           ref={videoRef}
           className="scrub-video__media"
-          src={src}
+          src={src4k && !isPhone ? src4k : src}
           muted
           playsInline
           preload={near ? 'auto' : 'metadata'}

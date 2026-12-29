@@ -46,7 +46,7 @@ interface FaqProps {
 
 export default function Faq({ id = 'faq' }: FaqProps) {
   return (
-    <section id={id} className="about about--last faq">
+    <section id={id} className="about about--last about--from-purple faq">
       <div className="faq__inner">
         <div className="faq__intro">
           <h2 className="about__title">FAQ</h2>
