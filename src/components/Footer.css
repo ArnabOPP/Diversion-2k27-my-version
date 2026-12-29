@@ -1,14 +1,42 @@
-/* Footer inside the closing section: a rounded "get updates" bar, social icons, small links and the legal note */
-.footer {
-  width: min(86vw, 800px);
-  margin-top: 0;
+/* The section around the footer (shares the background and slide-over in About.css): the footer runs edge to edge
+   and closes the page */
+.closing {
+  padding-inline: 0;
   padding-bottom: 0;
+}
+
+/* Full-screen footer: headline and buttons on the left, social links on the right, and the name filling the bottom.
+   Footer.tsx adds .is-intro and .is-wordmark as it scrolls in; timings are measured from the reference video. */
+.footer {
+  --rise: 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+  --edge: 1.2vw;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2.2rem;
-  font-family: 'Poppins', system-ui, sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  /* 21vh like the reference; on wide, short screens it shrinks (never under the fixed logo) so everything still fits */
+  padding: clamp(6vh + 5vw, 100vh - 40vw, 21vh) var(--edge) var(--edge);
+  position: relative;
+  z-index: 0; /* keeps the skyline layer (z-index -1) inside the footer */
   color: #fff;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  text-align: left;
+}
+
+/* Sunset skyline. The picture has a black strip under its horizon (16.5% of its height); that strip is tucked behind
+   the big letters so the city stands right on top of them. The mask fades it in over the section above. */
+.footer::before {
+  --sky-w: 100vw;
+  --letters: 19.2vw;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000 url('/footer-skyline.png') no-repeat center bottom
+    calc(var(--edge) + var(--letters) - var(--sky-w) * 0.0783) / var(--sky-w) auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45vh);
+  mask-image: linear-gradient(to bottom, transparent, #000 45vh);
 }
 
 .footer a {
@@ -16,137 +44,174 @@
   text-decoration: none;
 }
 
-/* the rounded bar */
-.footer__pill {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 2rem;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 1.1rem 2.2rem;
-  border: 1px solid rgb(201 184 255 / 0.35);
-  border-radius: 999px;
-  transition: border-color 0.25s ease, background 0.25s ease;
+.footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-.footer__pill:hover {
-  border-color: #e8b98f;
-  background: rgb(232 185 143 / 0.06);
-}
-
-.footer__pill-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.footer__pill-title img {
-  height: 34px; /* the logo is wider than tall, so only the height is fixed */
-  width: auto;
-}
-
-.footer__pill-text {
+.footer__headline {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.1vw, 7rem);
   font-weight: 500;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  text-align: left;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
-.footer__socials,
-.footer__links {
+/* each line rises out of its own mask; the padding keeps descenders from being cut off */
+.footer__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.footer__line {
+  display: block;
+  transform: translateY(125%);
+}
+
+.footer__row {
+  position: relative;
+  margin: 1.9vw 0 2vw;
+}
+
+.footer__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.75vw;
+  opacity: 0;
+}
+
+.footer__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2em;
+  box-sizing: border-box;
+  height: max(3.2vw, 40px);
+  padding: 0 1.7em;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  font-size: max(0.78vw, 11px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer__actions a:hover {
+  background: #fff;
+  color: #000;
 }
 
 .footer__socials {
-  gap: 1.9rem;
+  position: absolute;
+  bottom: 0; /* lines up with the bottom of the buttons and grows upwards, clear of the big letters */
+  left: calc(79.5vw - var(--edge));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(1.6vw, 16px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0;
 }
 
 .footer__socials a {
-  display: grid;
-  place-items: center;
-  color: #c9b8ff;
-  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
 }
 
-.footer__socials a:hover {
-  color: #fff3b0;
-  transform: translateY(-2px);
+.footer__socials li + li {
+  margin-top: 0.35em;
 }
 
-.footer__links {
-  gap: 0.6rem 1.6rem;
-  margin-top: -0.4rem;
-}
-
-.footer__links a {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #c9b8ff;
-  transition: color 0.2s ease;
-}
-
-.footer__links a:hover {
-  color: #fff;
-}
-
-/* small legal block: logo on the left, text on the right */
-.footer__legal {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.2rem;
-  max-width: 560px;
-  padding-bottom: 0;
-  text-align: left;
-}
-
-.footer__legal img {
+.footer__socials svg {
   flex: none;
-  width: 88px;
-  height: auto;
+  width: 0.9em;
+  height: 0.9em;
 }
 
-.footer__legal p {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 500;
-  line-height: 1.5;
+.footer__socials a[href]:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
-.footer__legal .footer__copy {
-  margin-top: 0.8rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+/* the svg box is the mask the letters rise out of */
+.footer__wordmark {
+  flex: none;
+  display: block;
+  width: 100%;
+  height: 19.2vw;
+  margin-top: auto;
+  overflow: hidden;
+  fill: #fff;
+}
+
+.footer__wordmark path {
+  transform: translateY(660px); /* viewBox units: just over one letter height */
+}
+
+/* ---------- Played by the scroll (transitions live here, so the reset off screen is instant) ---------- */
+.footer.is-intro .footer__actions {
+  opacity: 1;
+  transition: opacity 1s linear;
+}
+
+.footer.is-intro .footer__socials {
+  opacity: 1;
+  transition: opacity 1s linear 0.4s;
+}
+
+.footer.is-intro .footer__line,
+.footer.is-wordmark .footer__wordmark path {
+  transform: none;
+  transition: transform var(--rise) var(--delay);
 }
 
 @media (max-width: 800px) {
-  .footer__pill {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    border-radius: 28px;
-    text-align: center;
+  .footer {
+    --edge: 16px;
+    padding-top: 21vh;
   }
 
-  .footer__pill-title {
-    justify-content: center;
+  .footer::before {
+    --sky-w: 200vw; /* cropped at the sides, so the city stays a good size on a phone */
+    --letters: 25vw;
   }
 
-  .footer__pill-text {
-    text-align: center;
+  .footer__row {
+    margin: 1.5rem 0 2.5rem;
   }
 
-  .footer__legal {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .footer__actions {
+    gap: 0.5rem;
+  }
+
+  .footer__socials {
+    position: static;
+    margin-top: 2.5rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+
+  .footer__wordmark {
+    height: 25vw;
+    margin-top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer .footer__line,
+  .footer .footer__wordmark path {
+    transform: none;
+    transition: none;
+  }
+
+  .footer .footer__actions,
+  .footer .footer__socials {
+    opacity: 1;
+    transition: none;
   }
 }

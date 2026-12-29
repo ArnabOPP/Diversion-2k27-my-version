@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import About from '@/components/About'
-import Coming from '@/components/Coming'
 import Faq from '@/components/Faq'
+import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Partners from '@/components/Partners'
@@ -89,8 +89,10 @@ export default function App() {
         <Faq id="faq" />
         <div className="video-gap video-gap--dark" aria-hidden="true" />
         <ScrubVideo src="/video%2014%20scrub.mp4" />
-        {/* 12 Closing screen and footer */}
-        <Coming />
+        {/* 12 Footer, sliding up over the last video like the other sections */}
+        <section className="about about--last closing">
+          <Footer />
+        </section>
         <Header />
       </div>
       {isStart ? (
