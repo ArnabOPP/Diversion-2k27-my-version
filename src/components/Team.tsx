@@ -10,15 +10,14 @@ interface Member {
   look: Look // the drawn stand-in used until there is a photo
 }
 
-// The 'Member ...' entries are PLACEHOLDERS: replace their names, roles, photos and links with the real organizers
 const MEMBERS: Member[] = [
   { name: 'Ahir', role: 'Lead Organizer', photo: 'team/lead-organizer.webp', look: { hair: 'swept', skin: ['#f0c3a0', '#a86a48'], jacket: ['#2f4a86', '#101c3c'], hairTone: '#5a3a28' } },
   { name: 'Diptomoy', role: 'Lead Organizer', photo: 'team/lead-organizer-2.webp', look: { hair: 'long', skin: ['#f6d0b4', '#bd8160'], jacket: ['#c2456a', '#6a1c3a'], hairTone: '#7a4526', flip: true } },
-  { name: 'Swarupa', role: 'Social Media Lead', photo: 'team/swarupa.webp', look: { hair: 'curly', skin: ['#e8b48c', '#96603c'], jacket: ['#1f6b63', '#08302e'], hairTone: '#3f2a1e' } },
-  { name: 'Sampurna', role: 'Media', photo: 'team/sampurna.webp', look: { hair: 'bob', skin: ['#d9a077', '#85502f'], jacket: ['#d98a2b', '#7c4310'], hairTone: '#33211a' } },
+  { name: 'Swarupa', role: 'Social Media', photo: 'team/swarupa.webp', look: { hair: 'curly', skin: ['#e8b48c', '#96603c'], jacket: ['#1f6b63', '#08302e'], hairTone: '#3f2a1e' } },
+  { name: 'Sampurnaa', role: 'Media', photo: 'team/sampurna.webp', look: { hair: 'bob', skin: ['#d9a077', '#85502f'], jacket: ['#d98a2b', '#7c4310'], hairTone: '#33211a' } },
   { name: 'Parigya', role: 'PR', photo: 'team/parigya.webp', look: { hair: 'buzz', skin: ['#8d5a3c', '#432617'], jacket: ['#5b3a8c', '#22123f'], hairTone: '#241a16', flip: true } },
   { name: 'Ritankar', role: 'Logistics', photo: 'team/ritankar.webp', look: { hair: 'waves', skin: ['#f2c6a6', '#b0765a'], jacket: ['#3f7fb8', '#173c60'], hairTone: '#6b3f22' } },
-  { name: 'Member Seven', role: 'Operations Lead', look: { hair: 'short', skin: ['#e2ab82', '#8e5a3a'], jacket: ['#a83232', '#4a0f12'], hairTone: '#38261c', flip: true } },
+  { name: 'Subhamita', role: 'Graphics', photo: 'team/subhamita.webp', look: { hair: 'short', skin: ['#e2ab82', '#8e5a3a'], jacket: ['#a83232', '#4a0f12'], hairTone: '#38261c', flip: true } },
   { name: 'Adrija', role: 'Documentation', photo: 'team/adrija.webp', look: { hair: 'bun', skin: ['#c08a62', '#6d4229'], jacket: ['#2f7d4a', '#0e3a20'], hairTone: '#3a2620' } },
 ]
 
