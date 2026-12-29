@@ -15,8 +15,11 @@
   flex-direction: column;
   width: 100%;
   min-height: 100vh;
-  /* 21vh like the reference; on wide, short screens it shrinks (never under the fixed logo) so everything still fits */
-  padding: clamp(6vh + 5vw, 100vh - 40vw, 21vh) var(--edge) var(--edge);
+  --logo-h: 2.7vw;
+  --logo-gap: 1.8vw;
+  /* the headline starts 21vh down like the reference (less on wide, short screens, so everything still fits);
+     the logo row sits inside that space */
+  padding: calc(clamp(6vh + 5vw, 100vh - 40vw, 21vh) - var(--logo-h) - var(--logo-gap)) var(--edge) var(--edge);
   position: relative;
   z-index: 0; /* keeps the skyline layer (z-index -1) inside the footer */
   color: #fff;
@@ -47,6 +50,27 @@
 .footer a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+.footer__logos {
+  display: flex;
+  align-items: center;
+  gap: 1.3vw;
+  height: var(--logo-h);
+  margin-bottom: var(--logo-gap);
+  opacity: 0;
+}
+
+.footer__logos img {
+  height: 82%;
+  width: auto;
+  filter: invert(1); /* the IEM / UEM / ACM logos are drawn in black: white on the dark footer */
+}
+
+.footer__logos .footer__logo {
+  height: 100%;
+  margin-left: calc(var(--logo-h) * -0.2); /* takes off the empty margin inside the picture, to line up with the headline */
+  filter: none;
 }
 
 .footer__headline {
@@ -153,6 +177,7 @@
 }
 
 /* ---------- Played by the scroll (transitions live here, so the reset off screen is instant) ---------- */
+.footer.is-intro .footer__logos,
 .footer.is-intro .footer__actions {
   opacity: 1;
   transition: opacity 1s linear;
@@ -172,7 +197,9 @@
 @media (max-width: 800px) {
   .footer {
     --edge: 16px;
-    padding-top: 21vh;
+    --logo-h: 7vw;
+    --logo-gap: 1.75rem;
+    padding-top: calc(21vh - var(--logo-h) - var(--logo-gap));
   }
 
   .footer::before {
@@ -181,6 +208,10 @@
 
   .footer__row {
     margin: 1.5rem 0 2.5rem;
+  }
+
+  .footer__logos {
+    gap: 3vw;
   }
 
   .footer__actions {
@@ -206,6 +237,7 @@
     transition: none;
   }
 
+  .footer .footer__logos,
   .footer .footer__actions,
   .footer .footer__socials {
     opacity: 1;

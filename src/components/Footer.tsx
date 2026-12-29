@@ -68,6 +68,13 @@ export default function Footer() {
 
   return (
     <footer ref={footerRef} className="footer">
+      <div className="footer__logos">
+        <img className="footer__logo" src="/diversion%20logo.png" alt="Diversion 2K27" />
+        <img src="/iem-logo.png" alt="IEM" />
+        <img src="/uem-logo.png" alt="UEM" />
+        <img src="/acm-logo.png" alt="ACM" />
+      </div>
+
       <h2 className="footer__headline" aria-label={HEADLINE.join(' ')}>
         {HEADLINE.map((line, i) => (
           <span key={line} className="footer__mask" aria-hidden="true">
