@@ -4,6 +4,7 @@ import { createReel, TRAIL } from './reelRenderer'
 import './AboutReel.css'
 
 const PHOTOS = [
+  { name: 'The Prizes', file: 'prizes', focus: 0.45, alt: 'A participant receiving a prize on stage' },
   { name: 'The Talks', file: 'talk', focus: 0.5, alt: 'A speaker at the podium, pointing to the audience' },
   { name: 'The Lab', file: 'lab', focus: 0.8, alt: 'A row of participants working behind their laptops' },
   { name: 'The Ideas', file: 'ideas', focus: 0.5, alt: 'Two teammates talking over a laptop' },
