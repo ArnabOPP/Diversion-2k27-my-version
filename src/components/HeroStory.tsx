@@ -1,19 +1,26 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import './HeroStory.css'
 
-// The storyboard: one step per number, in order
-const STEPS = [
-  { value: '500+', title: 'Hackers', text: 'Building side by side at IEM Gurukul Campus.' },
-  { value: '6K+', title: 'Registrations', text: 'Everybody wants in on Diversion.' },
-  { value: '550$', title: 'Prize pool', text: 'Up for grabs for the boldest builds.' },
+// The storyboard, in order. `value` is the big first line; a \n in a title starts a new line.
+// The pictures are square with a transparent background and the artwork centred
+const STEPS: { value: string; title: string; text: string; picture: string }[] = [
+  { value: '500+', title: 'Hackers', text: 'Building side by side at IEM Gurukul Campus.', picture: '/story-1.webp' },
+  { value: '6K+', title: 'Registrations', text: 'Everybody wants in on Diversion.', picture: '/story-2.webp' },
+  { value: 'Endless', title: 'Networking\nOpportunities', text: 'Meet fellow builders and make new connections.', picture: '/story-3.webp' },
+  { value: 'Cool', title: 'Swags', text: 'Goodies to remember Diversion by.', picture: '/story-4.webp' },
+  { value: '550$', title: 'Prize pool', text: 'Up for grabs for the boldest builds.', picture: '/story-5.webp' },
 ]
 
-const SMOOTHING = 0.12 // 0-1: how quickly everything catches up with the scroll position
-const TRANSITION_VH = 0.8 // scroll distance (in viewport heights) spent cross-fading hero -> storyboard
-const STEP_VH = 1.1 // scroll distance from one number to the next
-const HOLD = 0.4 // share of each step during which the number rests before rolling on
-const FADE_VH = 0.6 // the storyboard fades out over this much scrolling at the very end, as About slides over it
-const SPACING = 64 // distance between two numbers on the drum, in % of the pill's height
+const SMOOTHING = 0.13 // 0-1: how much of the gap to the scroll position closes every 1/60 s
+// Scroll distances in viewport heights. Their total sets the section's height in HeroStory.css
+const ENTER_VH = 0.8 // cross-fade from the hero to the first picture
+const REST_VH = 0.4 // each picture holds still for this long; the change to the next one then takes exactly 1
+const FADE_VH = 0.6 // at the very end the storyboard fades out, as About slides over it
+
+const ROWS = 26 // each picture is cut into this many strips
+const BAND = 6 // strips below the line that are still changing over
+const CREEP = 0.1 // how much of the line's movement the outgoing heading follows
+const PHONE = '(max-width: 800px)' // headings stay in place here, as they would run into the picture
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
@@ -22,76 +29,126 @@ interface Props {
   children: ReactNode // the hero, pinned on top until the transition runs
 }
 
-// Pins the hero, cross-fades it into the storyboard, then rolls through the numbers as the page is scrolled
+// Pins the hero and cross-fades it into the storyboard. From there a thin line scrolls up the screen again and
+// again, bringing the next heading with it and uncovering the next text, and as it passes over the pinned picture, the picture's strips switch to the
+// next one like closing blinds
 export default function HeroStory({ children }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const storyRef = useRef<HTMLDivElement>(null)
+  const lineRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const section = sectionRef.current
     const hero = heroRef.current
     const story = storyRef.current
-    if (!section || !hero || !story) return
+    const line = lineRef.current
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!section || !hero || !story || !line || !canvas || !ctx) return
 
-    const all = (selector: string) => [...story.querySelectorAll<HTMLElement>(selector)]
+    const panels = [...story.querySelectorAll<HTMLElement>('.hero-story__panel')]
     const smoothing = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : SMOOTHING
 
+    const images = STEPS.map((step) => {
+      const image = new Image()
+      image.src = step.picture
+      return image
+    })
+    let fitted: HTMLCanvasElement[] = [] // the images at the size they are shown, so that drawing them is a plain copy
+    let fittedFor = ''
+    const phone = window.matchMedia(PHONE)
+    const loaded = () => images.filter((image) => image.naturalWidth).length
     let current: number | null = null
-    let drawn = NaN
-    let styled: Element | null = null
+    let drawn = ''
     let frame = 0
+    let last = 0
 
-    const tick = () => {
+    // Draws picture `from`, with picture `to` coming through below the line. Either can be missing (nothing there)
+    const drawPicture = (from: number, to: number, lineY: number) => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      const size = Math.round(canvas.clientWidth * dpr)
+      if (canvas.width !== size) canvas.width = canvas.height = size
+      ctx.clearRect(0, 0, size, size)
+      if (fittedFor !== `${size} ${loaded()}`) {
+        fittedFor = `${size} ${loaded()}`
+        fitted = images.map((image) => {
+          const copy = document.createElement('canvas')
+          copy.width = copy.height = size
+          const to = copy.getContext('2d')
+          if (to && image.naturalWidth) {
+            to.imageSmoothingQuality = 'high'
+            to.drawImage(image, 0, 0, size, size)
+          }
+          return copy
+        })
+      }
+
+      const lineAt = (lineY - canvas.offsetTop) * dpr
+      const strip = (picture: number, top: number, bottom: number) => {
+        if (!fitted[picture] || bottom <= top) return
+        ctx.drawImage(fitted[picture], 0, top, size, bottom - top, 0, top, size, bottom - top)
+      }
+
+      if (lineAt >= size) return strip(from, 0, size) // nothing switching: draw it in one piece
+      for (let row = 0; row < ROWS; row++) {
+        // edges on whole pixels, so no seams show between the strips
+        const top = Math.round((row * size) / ROWS)
+        const bottom = Math.round(((row + 1) * size) / ROWS)
+        const next = Math.round((bottom - top) * clamp((top - lineAt) / ((BAND * size) / ROWS))) // how much of this strip has switched, from its bottom
+        strip(from, top, bottom - next)
+        strip(to, bottom - next, bottom)
+      }
+    }
+
+    const tick = (now: number) => {
       frame = requestAnimationFrame(tick)
-      const vh = window.innerHeight
+      const frames = Math.min(4, (now - last) / (1000 / 60)) // keeps the speed equal on 60 and 120 Hz screens
+      last = now
+      const vh = story.clientHeight
       const range = section.offsetHeight - vh
       const target = Math.min(range, Math.max(0, -section.getBoundingClientRect().top))
-      current = current === null || Math.abs(target - current) < 0.1 ? target : current + (target - current) * smoothing
-      // Nothing moved since the last frame: skip the work (in viewports, so a resize still redraws).
-      // The elements are looked up again each time, and new ones (a live code update can swap them) force a redraw
-      const at = current / vh
-      const first = story.querySelector('[data-part="value"]')
-      if (at === drawn && first === styled) return
-      drawn = at
-      styled = first
-
-      const pill = all('[data-part="pill"]')[0]
-      const lifted = all('[data-lift]')
-      const values = all('[data-part="value"]')
-      const captions = all('[data-part="caption"]')
+      current = current === null || Math.abs(target - current) < 0.1 ? target : current + (target - current) * (1 - (1 - smoothing) ** frames)
+      // Nothing changed since the last frame: skip the work
+      const key = `${current} ${target} ${vh} ${canvas.clientWidth} ${phone.matches} ${loaded()}`
+      if (key === drawn) return
+      drawn = key
 
       // Hero fades out, storyboard fades in; at the end the storyboard fades away under About
-      const t = ease(clamp(at / TRANSITION_VH))
+      const at = current / vh
+      const t = ease(clamp(at / ENTER_VH))
       const enter = ease(clamp((t - 0.2) / 0.8))
       const leave = ease(clamp((at - (range / vh - FADE_VH)) / FADE_VH))
       hero.style.opacity = String(1 - t)
       hero.style.pointerEvents = t > 0.5 ? 'none' : 'auto'
       story.style.opacity = String(enter * (1 - leave))
-      // During the last viewport the pill and texts scroll up and away, just ahead of the About heading
-      const lift = Math.max(0, current - (range - vh))
-      for (const el of lifted) el.style.translate = `0 ${-lift}px`
 
-      // Position on the drum: -1 before the first number, then 0, 1, 2 with a rest at each one
-      const steps = Math.min(STEPS.length - 1, Math.max(0, (at - TRANSITION_VH) / STEP_VH))
-      const step = Math.floor(steps)
-      const position = step + ease(clamp((steps - step - HOLD) / (1 - HOLD))) - (1 - enter)
+      // Position in the story: -1 is before the first picture, whole numbers are at rest, STEPS.length is gone.
+      // The last change follows the real scroll position, because its line is the top edge of About
+      const exit = Math.max(0, target - (range - vh)) / vh
+      let position = enter - 1
+      for (let i = 1; i < STEPS.length; i++) position += clamp(at - ENTER_VH - i * REST_VH - (i - 1))
+      if (exit > 0) position = STEPS.length - 1 + exit
 
-      values.forEach((el, i) => {
-        const d = i - position
-        const far = Math.min(1, Math.abs(d))
-        el.style.transform = `translateY(${d * SPACING}%) rotateX(${Math.max(-80, Math.min(80, d * -48))}deg) scale(${1 - far * 0.18})`
-        el.style.opacity = String(Math.abs(d) >= 1.5 ? 0 : 1 - far * 0.72)
+      const from = Math.floor(position)
+      const progress = position - from
+      const lineY = (1 - progress) * vh
+      line.style.transform = `translateY(${lineY}px)`
+      line.style.opacity = progress > 0 ? '1' : '0'
+
+      // The line uncovers the next words and covers the old ones. On wide screens the headings also travel with it
+      panels.forEach((panel, i) => {
+        const leaving = i === from
+        const shown = leaving || (i === from + 1 && progress > 0)
+        panel.style.visibility = shown ? 'visible' : 'hidden'
+        if (!shown) return
+        const travel = phone.matches ? 0 : leaving ? -CREEP * (vh - lineY) : lineY
+        panel.style.clipPath = leaving ? `inset(0 0 ${vh - lineY}px 0)` : `inset(${lineY}px 0 0 0)`
+        panel.style.setProperty('--travel', `${travel}px`)
+        panel.style.setProperty('--title', String(leaving && !phone.matches ? 1 - clamp((progress - 0.25) / 0.4) : 1))
       })
-      captions.forEach((el, i) => {
-        const d = i - position
-        el.style.transform = `translateY(${d * 3.5}rem)`
-        el.style.opacity = String(clamp(1 - Math.abs(d) * 2))
-      })
-
-      // The pill opens up on entry and stretches a little while a number is rolling through it
-      const rolling = Math.sin(Math.PI * (Math.max(0, position) % 1))
-      pill.style.transform = `scale(${(0.6 + 0.4 * enter) * (1 + 0.05 * rolling)}, ${(0.6 + 0.4 * enter) * (1 - 0.05 * rolling)})`
+      drawPicture(from, from + 1, lineY)
     }
 
     frame = requestAnimationFrame(tick)
@@ -106,32 +163,25 @@ export default function HeroStory({ children }: Props) {
         </div>
 
         <div ref={storyRef} className="hero-story__layer hero-story__layer--story">
-          {/* the animated parts repeat and overlap, so screen readers get this plain list instead */}
+          {/* the animated parts overlap, so screen readers get this plain list instead */}
           <ul className="hero-story__sr">
             {STEPS.map((s) => (
-              <li key={s.value}>{`${s.value} ${s.title}. ${s.text}`}</li>
+              <li key={s.title}>{`${s.value} ${s.title}. ${s.text}`}</li>
             ))}
           </ul>
 
-          <div className="hero-story__visual" aria-hidden="true">
-            <div data-lift className="hero-story__stack hero-story__captions">
-              {STEPS.map((s) => (
-                <div key={s.value} data-part="caption" className="hero-story__caption">
+          <div aria-hidden="true">
+            <canvas ref={canvasRef} className="hero-story__picture" />
+            {STEPS.map((s) => (
+              <div key={s.title} className="hero-story__panel">
+                <div className="hero-story__heading">
+                  <b>{s.value}</b>
                   <strong>{s.title}</strong>
-                  <p>{s.text}</p>
                 </div>
-              ))}
-            </div>
-
-            <div data-lift data-part="pill" className="hero-story__pill">
-              <div className="hero-story__drum">
-                {STEPS.map((s) => (
-                  <span key={s.value} data-part="value" className="hero-story__value">
-                    {s.value}
-                  </span>
-                ))}
+                <p>{s.text}</p>
               </div>
-            </div>
+            ))}
+            <div ref={lineRef} className="hero-story__line" />
           </div>
         </div>
       </div>
