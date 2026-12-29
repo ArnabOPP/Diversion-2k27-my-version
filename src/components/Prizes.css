@@ -1,219 +1,286 @@
-/* Prizes: a podium of the three main prizes, then a wide card for the track winners */
-.prizes__inner {
-  max-width: 1160px;
+/* Prizes: three billboards on the rooftops of Kolkata at night, higher for a better place, lit one by one by the scroll.
+   The scene is laid out on a 100 x 56 grid: --u is one of its units */
+.prizes {
+  --u: min(1vw, 1.5vh); /* the whole scene fits one screen */
+  --navy: #0c0d1c;
+  --cream: #e8e4c8;
+  position: relative;
+  z-index: 4; /* with the sections around it (About.css) */
+  height: 310vh; /* pinned for 2.1 screens; when each billboard lights up is set in Prizes.tsx */
+  background: #0d0e1d; /* the colour the team starts from */
+  color: #fff;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.prizes__panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100vh;
+  padding-bottom: 7vh; /* the street */
+  overflow: hidden;
+  background: linear-gradient(to top, #0d0e1d, #0b0820);
+}
+
+/* The sky of the hero story (HeroStory.css), later in the evening */
+.prizes__scene {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(to bottom, var(--navy) 0, #15123a 38%, #201a55 58%, #3f3390 76%, #7a6be0 91%, #b49fff 100%);
+}
+
+.prizes__skyline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0.6; /* further away than the rooftops in front */
+}
+
+.prizes__stage {
+  position: relative;
+  width: calc(100 * var(--u));
+  height: calc(56 * var(--u));
   margin: 0 auto;
-  text-align: center;
 }
 
-/* the header sits in the middle, above the centred podium (the lock-up and blurb keep their own left-aligned text) */
+.prizes__city {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 .prizes__header {
-  justify-content: center;
-  text-align: left;
+  position: absolute;
+  top: 0;
+  left: calc(4 * var(--u));
 }
 
-.prizes__podium {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
-  gap: clamp(1rem, 2.4vw, 1.8rem);
-  align-items: end;
-  margin: 3.5rem 0 1.8rem;
+.prizes__header h2 {
+  margin: 0;
+  color: var(--cream);
+  font: 400 calc(7.4 * var(--u)) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  white-space: nowrap;
+}
+
+.prizes__header p {
+  max-width: 19em;
+  margin: calc(1.4 * var(--u)) 0 0;
+  color: #fff;
+  font-size: clamp(1rem, calc(1.55 * var(--u)), 1.7rem);
+  line-height: 1.4;
+}
+
+.prizes__boards {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.prizes__card {
+.prizes__board {
   --tone: #f3c969;
+  --on: 0; /* 0 dark, 1 fully lit; set by the scroll */
+  position: absolute;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.prizes__board--first {
+  --title: 5.2cqw;
+  left: calc(60 * var(--u));
+  bottom: calc(32 * var(--u));
+  width: calc(37 * var(--u));
+  height: calc(19 * var(--u));
+}
+
+.prizes__board--second {
+  --tone: #d5d9e6;
+  left: calc(33 * var(--u));
+  bottom: calc(23 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(13.4 * var(--u));
+}
+
+.prizes__board--third {
+  --tone: #e59a63;
+  left: calc(3.5 * var(--u));
+  bottom: calc(14 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(13.4 * var(--u));
+}
+
+/* The poster: a dark wedge for the trophy, the rest in the metal of the place. Dark until --on rises */
+.prizes__face {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  --light: rgb(255 246 220 / 0.45); /* from the three lamps */
+  display: grid;
+  grid-template-columns: 31cqw 1fr;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 2.2rem 1.4rem 2.4rem;
-  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
-  border-radius: 10px;
+  box-sizing: border-box;
+  height: 100%;
+  border: 1.4cqw solid #0b0820;
   background:
-    linear-gradient(to top, color-mix(in srgb, var(--tone) 16%, transparent), transparent 70%),
-    rgb(255 255 255 / 0.04);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+    radial-gradient(17cqw 34cqw at 16.7% 0, var(--light), transparent),
+    radial-gradient(17cqw 34cqw at 50% 0, var(--light), transparent),
+    radial-gradient(17cqw 34cqw at 83.3% 0, var(--light), transparent),
+    linear-gradient(103deg, #17123a 33%, var(--tone) 33.2%);
+  color: #120d2b;
+  filter: brightness(calc(0.2 + 0.8 * var(--on))) saturate(calc(0.6 + 0.4 * var(--on)));
 }
 
-/* a picture behind the content of each podium card, kept faint */
-.prizes__card {
-  isolation: isolate;
-  overflow: hidden;
+.prizes__face img {
+  justify-self: center;
+  width: 25cqw;
 }
 
-.prizes__card::before {
+.prizes__face div {
+  padding-left: 6.5cqw;
+}
+
+.prizes__face p {
+  margin: 0;
+  font-size: var(--title, 4.4cqw);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.prizes__face b {
+  margin-right: 0.15em;
+  font: 400 2em / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+}
+
+.prizes__face strong {
+  display: block;
+  margin-top: 2.4cqw;
+  font: 400 15.6cqw / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  white-space: nowrap;
+}
+
+/* Lamps on arms above the poster */
+.prizes__lamps {
+  position: absolute;
+  inset: -5cqw 0 0;
+  display: flex;
+  justify-content: space-around;
+  opacity: calc(0.25 + 0.75 * var(--on));
+  pointer-events: none;
+}
+
+.prizes__lamps i {
+  position: relative;
+  width: 7cqw;
+  height: 2cqw;
+  border-radius: 1cqw 1cqw 0 0;
+  background: #fff3d0;
+}
+
+/* The arm */
+.prizes__lamps i::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 0.3cqw);
+  width: 0.6cqw;
+  height: 3cqw;
+  background: #0b0820;
+}
+
+/* the glow a lit billboard throws into the night around it */
+.prizes__board::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: url('/mQFyz7u837yijRnR7uKv6g.jpg') center / cover no-repeat;
-  opacity: 0.22;
+  box-shadow: 0 0 22cqw 2cqw color-mix(in srgb, var(--tone) 55%, transparent);
+  opacity: var(--on);
 }
 
-.prizes__card:hover {
-  transform: translateY(-6px);
-  border-color: var(--tone);
-}
-
-/* the podium: second and third stand lower than first */
-.prizes__card--first {
-  --tone: #f3c969;
-  order: 2;
-  min-height: 25rem;
-}
-
-.prizes__card--second {
-  --tone: #cfd3de;
-  order: 1;
-  min-height: 21rem;
-}
-
-.prizes__card--third {
-  --tone: #e0a070;
-  order: 3;
-  min-height: 19rem;
-}
-
-.prizes__trophy {
-  width: clamp(4.2rem, 7vw, 6rem);
-  height: auto;
-  margin-bottom: 1.2rem;
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--tone) 55%, transparent));
-}
-
-/* the trophy pictures (cup inside a laurel wreath) are a bit wider than tall */
-.prizes__trophy--image {
-  width: clamp(5.4rem, 9vw, 7.8rem);
-  aspect-ratio: 1.2;
-  object-fit: contain;
-  margin-bottom: 0.8rem;
-}
-
-.prizes .prizes__card--first .prizes__trophy--image {
-  width: clamp(6.6rem, 11.5vw, 10rem); /* first place's trophy is the biggest */
-}
-
-/* first place's trophy is the biggest */
-.prizes__card--first .prizes__trophy {
-  width: clamp(5.2rem, 9vw, 7.6rem);
-}
-
-.prizes__rank {
-  font: 400 clamp(2.8rem, 5.8vw, 5rem) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
-  color: var(--tone);
-}
-
-.prizes__title {
-  font: 600 0.9rem 'Poppins', system-ui, sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #d9d9e4;
-}
-
-.prizes__amount {
-  margin-top: 0.6rem;
-  font: 400 clamp(2rem, 3.9vw, 3.4rem) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
-  letter-spacing: 0.02em;
-  color: #fff;
-}
-
-.prizes__tracks {
-  scroll-margin-top: 30vh; /* the Tracks link stops with the card in view, not at the very top edge */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.8rem 2.2rem;
-  border: 1px solid rgb(247 168 201 / 0.4);
-  border-radius: 10px;
-  background: rgb(247 168 201 / 0.06);
-  text-align: left;
-}
-
-.prizes__tracks-label {
-  font: 400 clamp(1.25rem, 2vw, 1.7rem) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
-  letter-spacing: 0.06em;
-  color: #f7a8c9;
-}
-
-.prizes__tracks p {
-  margin: 0.5rem 0 0;
-  font: 500 clamp(0.95rem, 1.2vw, 1.05rem) / 1.5 'DM Sans', system-ui, sans-serif;
-  color: #d9d9e4;
-}
-
-.prizes__tracks-amount {
-  flex: none;
-  padding: 0.7em 1.4em;
-  border-radius: 999px;
-  background: #f7a8c9;
-  color: #1a1020;
-  font: 700 0.9rem 'Poppins', system-ui, sans-serif;
-}
-
+/* Phones: the three billboards share one tall pair of posts, first place on top */
 @media (max-width: 800px) {
-  /* the header stacks on phones: centre it there too */
-  .prizes .prizes__header {
-    align-items: center;
-    text-align: center;
+  .prizes__scene {
+    padding: 10vh 1.25rem 0;
   }
 
-  .prizes .prizes__header .visit__logo {
-    align-items: center;
+  .prizes__skyline {
+    width: 230%;
+    max-width: none;
   }
 
-  /* stack the podium: first place on top, with a smaller trophy at the start of each row */
-  .prizes__podium {
-    grid-template-columns: 1fr;
-    margin-top: 3rem;
-  }
-
-  .prizes__card--first,
-  .prizes__card--second,
-  .prizes__card--third {
-    order: 0;
-    min-height: 0;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 1.4rem 1.4rem;
-  }
-
-  .prizes__card--first {
-    order: 1;
-  }
-
-  .prizes__card--second {
-    order: 2;
-  }
-
-  .prizes__card--third {
-    order: 3;
-  }
-
-  .prizes__trophy,
-  .prizes__card--first .prizes__trophy,
-  .prizes__trophy--image,
-  .prizes__card--first .prizes__trophy--image {
-    flex: none;
-    width: 3.4rem;
-    margin: 0 0.8rem 0 0;
-  }
-
-  .prizes__title {
-    flex: 1;
-    text-align: left;
-    font-size: 0.72rem;
-  }
-
-  .prizes__amount {
-    margin-top: 0;
-  }
-
-  .prizes__tracks {
+  .prizes__stage {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+  }
+
+  .prizes__city {
+    display: none;
+  }
+
+  .prizes__header {
+    position: static;
+  }
+
+  .prizes__header h2 {
+    font-size: min(16vw, 9vh);
+  }
+
+  .prizes__header p {
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+  }
+
+  .prizes__boards {
+    --w: min(100vw - 2.5rem, 38vh, (100vh - 20rem) * 0.66); /* the widest board; all three have to fit under the title */
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 3.6vh;
+    padding-bottom: 7vh;
+  }
+
+  /* the posts, down to the street */
+  .prizes__boards::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    bottom: 0;
+    width: calc(var(--w) * 0.5);
+    border: solid #0b0820;
+    border-width: 0 7px;
+  }
+
+  .prizes__board {
+    position: relative;
+    inset: auto;
+    width: var(--w);
+    height: auto;
+    aspect-ratio: 1.95;
+  }
+
+  .prizes__board--second {
+    width: calc(var(--w) * 0.88);
+  }
+
+  .prizes__board--third {
+    width: calc(var(--w) * 0.76);
+  }
+}
+
+/* No pinning: one screen with every billboard lit */
+@media (prefers-reduced-motion: reduce) {
+  .prizes {
+    height: auto;
+  }
+
+  .prizes__board {
+    --on: 1 !important; /* over the value the scroll sets */
   }
 }

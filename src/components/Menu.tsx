@@ -115,10 +115,8 @@ export default function Menu({ open, onClose }: Props) {
 }
 
 // The main links, always visible at the top of the landing screen.
-// Tracks points at the track winners card in Prizes until the tracks have a section of their own.
 const TOP_LINKS = [
   { label: 'About', target: 'about' },
-  { label: 'Tracks', target: 'tracks' },
   { label: 'Prizes', target: 'prizes' },
   { label: 'FAQ', target: 'faq' },
 ]

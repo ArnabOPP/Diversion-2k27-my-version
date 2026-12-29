@@ -69,7 +69,7 @@
   height: 3.8vw; /* the ACM logo is drawn a little larger than the two campus logos */
 }
 
-/* About, Tracks, Prizes, FAQ: level with the logos, clear of the menu button and the list it opens */
+/* About, Prizes, FAQ: level with the logos, clear of the menu button and the list it opens */
 .site-header__links {
   position: absolute;
   z-index: 48;
