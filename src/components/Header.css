@@ -1,6 +1,7 @@
-/* Always-visible header elements: fixed to the viewport, above every section */
+/* The logos sit at the top of the page and scroll away with it; only the menu button stays on screen.
+   Their `top` is in vh because a percentage would be of the whole page's height. */
 .site-header__logo {
-  position: fixed;
+  position: absolute;
   z-index: 50;
 }
 
@@ -10,7 +11,7 @@
 
 .site-header__logo {
   left: 4.7%;
-  top: 6%;
+  top: 6vh;
   width: 13.8%;
   height: auto;
 }
@@ -39,10 +40,10 @@
 
 /* IEM, UEM and ACM sit together beside the Diversion logo */
 .site-header__partners {
-  position: fixed;
+  position: absolute;
   z-index: 50;
   left: calc(4.7% + 13.8vw + 2vw);
-  top: 6%;
+  top: 6vh;
   height: 4.65vw; /* same height as the Diversion logo */
   display: flex;
   align-items: center;
@@ -63,11 +64,6 @@
 .site-header__partners,
 .site-header__menu {
   transition: opacity 0.3s ease;
-}
-
-/* the hero-only logos also fade with the scroll (--hero-fade is set from Header.tsx) */
-.site-header__partners {
-  opacity: var(--hero-fade, 1);
 }
 
 .is-hidden {

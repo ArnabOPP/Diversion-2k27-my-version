@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Menu from './Menu'
 import './Header.css'
 
@@ -6,21 +6,6 @@ const asset = (name: string) => encodeURI(`/${name}`)
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-
-  // The IEM / UEM / ACM logos belong to the hero only: they fade out as it scrolls away (and back in on return)
-  useEffect(() => {
-    const update = () => {
-      const fade = 1 - Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.5)))
-      document.documentElement.style.setProperty('--hero-fade', String(fade))
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
 
   return (
     <>
