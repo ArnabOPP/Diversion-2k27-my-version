@@ -12,12 +12,12 @@ const COMMUNITY_BOXES = 16 // 4 x 4
 
 interface PartnersProps {
   id?: string
-  fromPurple?: boolean // it follows the purple schedule section: fade from its colour
+  fromNavy?: boolean // it follows the navy team section: fade from its colour
 }
 
-export default function Partners({ id = 'partners', fromPurple = false }: PartnersProps) {
+export default function Partners({ id = 'partners', fromNavy = false }: PartnersProps) {
   return (
-    <section id={id} className={`about about--last about--hall partners${fromPurple ? ' about--from-purple' : ''}`}>
+    <section id={id} className={`about about--last about--hall partners${fromNavy ? ' about--from-navy' : ''}`}>
       <div className="about__hall">
         <h2 className="about__title">OUR PARTNERS</h2>
         <h3 className="about__tagline">Backed by the best in the business, powering every idea.</h3>

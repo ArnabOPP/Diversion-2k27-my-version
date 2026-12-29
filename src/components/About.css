@@ -21,7 +21,7 @@
   margin: 0 auto;
 }
 
-/* Venue tagline is written as two explicit lines, so it must stay unwrapped and wider than the 11em default */
+/* These taglines are written as explicit lines, so they must stay unwrapped and wider than the 11em default */
 .about--last .about__tagline {
   max-width: none;
   white-space: pre; /* never wrap: each written line stays on one line */
@@ -339,7 +339,7 @@
   mask-image: none;
 }
 
-/* after a purple schedule section */
-.about--from-purple {
-  --from: #54315b;
+/* after the navy team section */
+.about--from-navy {
+  --from: #21264d;
 }

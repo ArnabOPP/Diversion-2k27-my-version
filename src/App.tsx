@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import About from '@/components/About'
+import AboutReel from '@/components/AboutReel'
 import Faq from '@/components/Faq'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Partners from '@/components/Partners'
 import Prizes from '@/components/Prizes'
-import Schedule from '@/components/Schedule'
 import Team from '@/components/Team'
 import HeroStory from '@/components/HeroStory'
 import Start from '@/components/Start'
@@ -58,22 +58,18 @@ export default function App() {
           <Hero />
         </HeroStory>
         {/* 2 About */}
-        <About />
-        {/* 3 Venue */}
-        <About id="about-2" last />
-        {/* 4 Achievements */}
-        <About id="about-3" last content="hall" />
-        {/* 5 Prizes */}
+        <AboutReel />
+        {/* 3 Achievements */}
+        <About id="about-3" />
+        {/* 4 Prizes */}
         <Prizes />
-        {/* 6 Organizers */}
+        {/* 5 Organizers */}
         <Team id="visit-3" />
-        {/* 7 Schedule */}
-        <Schedule />
-        {/* 8 Community partners */}
-        <Partners id="about-4" fromPurple />
-        {/* 9 FAQ */}
+        {/* 6 Community partners */}
+        <Partners id="about-4" fromNavy />
+        {/* 7 FAQ */}
         <Faq id="faq" />
-        {/* 10 Footer */}
+        {/* 8 Footer */}
         <section className="about about--last closing">
           <Footer />
         </section>

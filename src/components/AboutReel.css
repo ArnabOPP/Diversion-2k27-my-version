@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+/* About: the text stays on the left while scrolling moves a column of photos past it (drawn by reelRenderer.ts) */
+.reel {
+  --side: clamp(1.25rem, 5vw, 6rem);
+  --fade: 30vh;
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh; /* slides up over the pinned hero storyboard like a curtain */
+  color: #fff;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* The background starts a little above the section, so the curtain has a soft edge */
+.reel::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fade)) 0 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #0d0e1d 0, #21264d 110vh, #21264d calc(100% - 100vh), #0c0d1c 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+  pointer-events: none;
+}
+
+.reel__side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  pointer-events: none; /* the liquid passes under the words */
+}
+
+.reel__text {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  width: 43vw;
+  height: 100vh;
+  padding: 11vh 0 0 var(--side);
+}
+
+.reel__text h2 {
+  margin: -0.29em 0 0; /* the tops of the letters line up with the top of the first photo */
+  font: 400 min(5.6vw, 12.5vh) / 1.08 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  color: #fdd7b0;
+}
+
+.reel__text h3 {
+  margin: 3.2vh 0 2.4vh;
+  font-weight: 700;
+  font-size: clamp(1.1rem, min(1.75vw, 3.4vh), 2rem);
+  line-height: 1.15;
+  color: #f7a8c9;
+}
+
+.reel__text p {
+  max-width: 33em;
+  margin: 0 0 1.9vh;
+  font-size: clamp(0.85rem, min(1.05vw, 2.1vh), 1.2rem);
+  line-height: 1.5;
+  color: #f1f1f5;
+}
+
+.reel__track {
+  height: calc(100vh + var(--travel, 0px));
+}
+
+.reel__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.reel__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Never seen: the size and place of the photo in the middle, which the script reads */
+.reel__frame {
+  position: absolute;
+  left: 50.5vw;
+  top: 50%;
+  width: 31vw;
+  aspect-ratio: 3 / 2;
+  visibility: hidden;
+}
+
+.reel__photos {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  list-style: none;
+}
+
+.reel__facts {
+  position: absolute;
+  left: var(--side);
+  bottom: 5vh;
+  display: flex;
+  gap: 4vw;
+  margin: 0;
+  font-size: clamp(0.8rem, 0.95vw, 1.05rem);
+  pointer-events: none;
+}
+
+.reel__facts dt {
+  margin-bottom: 0.3em;
+  color: #a9add3;
+}
+
+.reel__facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.reel__index {
+  position: absolute;
+  right: var(--side);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: clamp(0.8rem, 0.95vw, 1.05rem);
+}
+
+.reel__index-title {
+  margin-bottom: 0.5em;
+  color: #a9add3;
+}
+
+.reel__index button {
+  padding: 0.22em 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+.reel__index button:hover,
+.reel__index button.is-active {
+  opacity: 1;
+}
+
+.reel__index button.is-active {
+  color: #fdd7b0;
+}
+
+.reel__index button:focus-visible {
+  outline: 2px solid #fdd7b0;
+  outline-offset: 3px;
+}
+
+/* No WebGL: the photos in a plain column */
+.reel--flat .reel__canvas {
+  display: none;
+}
+
+.reel--flat .reel__track,
+.reel--flat .reel__stage {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+}
+
+.reel--flat .reel__photos {
+  position: static;
+  width: 31vw;
+  height: auto;
+  margin-left: 50.5vw;
+  padding: 11vh 0;
+  clip-path: none;
+}
+
+.reel--flat .reel__photos img {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.4vw;
+}
+
+@media (max-width: 800px) {
+  /* the text comes first, then the photos get a screen of their own */
+  .reel__side {
+    position: relative;
+  }
+
+  .reel__text {
+    position: relative;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12vh var(--side) 5vh;
+  }
+
+  .reel__text h2 {
+    margin: 0;
+    font-size: 13.5vw;
+  }
+
+  .reel__text h3 {
+    font-size: 1.35rem;
+  }
+
+  .reel__text p {
+    margin-bottom: 1.1rem;
+    font-size: 0.98rem;
+  }
+
+  .reel__frame,
+  .reel--flat .reel__photos {
+    left: 13vw;
+    width: 74vw;
+    margin-inline: auto;
+  }
+
+  .reel__facts {
+    display: none; /* the hero already shows both */
+  }
+
+  .reel__index {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 4vh;
+    transform: none;
+    align-items: center;
+  }
+
+  .reel__index-title,
+  .reel__index button:not(.is-active) {
+    display: none;
+  }
+
+  .reel__index button {
+    padding: 0.5em 1.2em;
+    border-radius: 999px;
+    background: #0d0e1d;
+    font-size: 0.95rem;
+  }
+}

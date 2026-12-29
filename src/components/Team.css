@@ -5,7 +5,7 @@
   --column: min(clamp(230px, 23.1vw, 480px), 40vh); /* a little over four across, but never too tall for the pinned panel */
   --gap: clamp(4px, 0.42vw, 8px);
   position: relative;
-  /* from the dark navy the prizes end in to the navy the schedule starts from, so neither join shows */
+  /* from the dark navy the prizes end in to the navy the partners start from, so neither join shows */
   background:
     linear-gradient(to bottom, #0d0e1d 0, #21264d 70vh) top / 100% 70vh no-repeat,
     #21264d;
