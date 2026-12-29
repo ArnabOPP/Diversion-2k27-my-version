@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import About from '@/components/About'
 import AboutReel from '@/components/AboutReel'
 import Faq from '@/components/Faq'
 import Footer from '@/components/Footer'
+import HallOfFame from '@/components/HallOfFame'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Partners from '@/components/Partners'
@@ -60,7 +60,7 @@ export default function App() {
         {/* 2 About */}
         <AboutReel />
         {/* 3 Achievements */}
-        <About id="about-3" />
+        <HallOfFame id="about-3" />
         {/* 4 Prizes */}
         <Prizes />
         {/* 5 Organizers */}
