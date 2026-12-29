@@ -1,12 +1,14 @@
-/* Prizes: three billboards on the rooftops of Kolkata at night, higher for a better place, lit one by one by the scroll.
-   The scene is laid out on a 100 x 56 grid: --u is one of its units */
+/* Prizes: a 3D city at night that the scroll flies through, from billboard to billboard (the shots are in Prizes.tsx).
+   Everything in it is measured in --u, and sits at the middle of the screen until the camera moves the world */
 .prizes {
-  --u: min(1vw, 1.5vh); /* the whole scene fits one screen */
+  --u: min(1vw, 1.75vh);
+  --spread: 1;
   --navy: #0c0d1c;
   --cream: #e8e4c8;
+  --ink: #0b0820;
   position: relative;
   z-index: 4; /* with the sections around it (About.css) */
-  height: 310vh; /* pinned for 2.1 screens; when each billboard lights up is set in Prizes.tsx */
+  height: 780vh; /* pinned for 6.8 screens, the length of the camera's flight */
   background: #0d0e1d; /* the colour the team starts from */
   color: #fff;
   font-family: 'DM Sans', system-ui, sans-serif;
@@ -15,51 +17,437 @@
 .prizes__panel {
   position: sticky;
   top: 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
   height: 100vh;
-  padding-bottom: 7vh; /* the street */
   overflow: hidden;
-  background: linear-gradient(to top, #0d0e1d, #0b0820);
+  background: #15123a;
 }
 
-/* The sky of the hero story (HeroStory.css), later in the evening */
-.prizes__scene {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  background: linear-gradient(to bottom, var(--navy) 0, #15123a 38%, #201a55 58%, #3f3390 76%, #7a6be0 91%, #b49fff 100%);
-}
-
-.prizes__skyline {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  opacity: 0.6; /* further away than the rooftops in front */
-}
-
-.prizes__stage {
-  position: relative;
-  width: calc(100 * var(--u));
-  height: calc(56 * var(--u));
-  margin: 0 auto;
-}
-
-.prizes__city {
+/* fades the scene into the sections above and below */
+.prizes__panel::after {
+  content: '';
   position: absolute;
   inset: 0;
+  background: linear-gradient(to bottom, var(--navy), transparent 16%, transparent 84%, #0d0e1d);
+  pointer-events: none;
+}
+
+.prizes__view {
+  position: absolute;
+  inset: 0;
+  perspective: calc(110 * var(--u));
+}
+
+.prizes__world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.prizes__world,
+.prizes__building,
+.prizes__board,
+.prizes__slat {
+  transform-style: preserve-3d;
+}
+
+.prizes__world * {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* The sky glow and skyline of the hero story, on five screens around the city. Drawn small and scaled up */
+.prizes__horizon {
+  bottom: 0;
+  left: calc(-24.6 * var(--u));
+  width: calc(49.2 * var(--u));
+  height: calc(62 * var(--u));
+  background:
+    url('/story-skyline-5.svg') calc((var(--side) * -49 + 25) * var(--u)) 100% / calc(98 * var(--u)) auto repeat-x,
+    linear-gradient(to top, #a48df5, #6a59cf 14%, #3f3390 32%, #201a55 62%, #15123a);
+  transform-origin: 50% 100%;
+  transform: rotateY(calc(var(--side) * -36deg)) translateZ(calc(-300 * var(--u))) scale(4);
+}
+
+.prizes__ground {
+  top: calc(-55 * var(--u));
+  left: calc(-55 * var(--u));
+  width: calc(110 * var(--u));
+  height: calc(110 * var(--u));
+  /* light trails of the traffic on three roads, over the dark street */
+  background:
+    linear-gradient(#ffc978, #ffc978) 0 calc(63.6 * var(--u)) / 100% calc(0.14 * var(--u)) no-repeat,
+    linear-gradient(#f7748f, #f7748f) 0 calc(65.2 * var(--u)) / 100% calc(0.14 * var(--u)) no-repeat,
+    linear-gradient(#2c2369, #2c2369) 0 calc(62.4 * var(--u)) / 100% calc(4 * var(--u)) no-repeat,
+    linear-gradient(#ffc978, #ffc978) calc(48.4 * var(--u)) 0 / calc(0.14 * var(--u)) 100% no-repeat,
+    linear-gradient(#f7748f, #f7748f) calc(50 * var(--u)) 0 / calc(0.14 * var(--u)) 100% no-repeat,
+    linear-gradient(#2c2369, #2c2369) calc(47.2 * var(--u)) 0 / calc(4 * var(--u)) 100% no-repeat,
+    radial-gradient(closest-side, #150f3a 30%, #2a2068 72%, #6a59cf 96%);
+  border-radius: 50%;
+  transform: rotateX(90deg) scale(6);
+}
+
+/* A box standing on the street: front, two sides, roof */
+.prizes__building {
+  transform: translate3d(calc(var(--x) * var(--spread) * var(--u)), 0, calc(var(--z) * var(--u))) rotateY(calc(var(--yaw) * 1deg));
+}
+
+.prizes__building i {
+  bottom: 0;
+  left: calc(var(--w) * var(--u) / -2);
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border-top: calc(1 * var(--u)) solid #352a78;
+  background: #1a1440 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 24'%3E%3Cg fill='%230c0922'%3E%3Cpath id='a' d='M1.4 7V3.4a1.1 1.1 0 0 1 2.2 0V7zM6.4 7V3.4a1.1 1.1 0 0 1 2.2 0V7zM11.4 7V3.4a1.1 1.1 0 0 1 2.2 0V7zM21.4 7V3.4a1.1 1.1 0 0 1 2.2 0V7zM1.4 15v-3.6a1.1 1.1 0 0 1 2.2 0V15zM11.4 15v-3.6a1.1 1.1 0 0 1 2.2 0V15zM16.4 15v-3.6a1.1 1.1 0 0 1 2.2 0V15zM21.4 15v-3.6a1.1 1.1 0 0 1 2.2 0V15zM1.4 23v-3.6a1.1 1.1 0 0 1 2.2 0V23zM6.4 23v-3.6a1.1 1.1 0 0 1 2.2 0V23zM11.4 23v-3.6a1.1 1.1 0 0 1 2.2 0V23zM16.4 23v-3.6a1.1 1.1 0 0 1 2.2 0V23z'/%3E%3C/g%3E%3Cpath fill='%23ffc978' d='M16.4 7V3.4a1.1 1.1 0 0 1 2.2 0V7zM6.4 15v-3.6a1.1 1.1 0 0 1 2.2 0V15zM21.4 23v-3.6a1.1 1.1 0 0 1 2.2 0V23z'/%3E%3C/svg%3E") 50% 0 / calc(25 * var(--u)) auto;
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--d) * var(--u) / 2));
+}
+
+.prizes__building i:nth-child(2),
+.prizes__building i:nth-child(3) {
+  left: calc(var(--d) * var(--u) / -2);
+  width: calc(var(--d) * var(--u));
+  background-color: #120d2e;
+}
+
+.prizes__building i:nth-child(2) {
+  transform: rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2));
+}
+
+.prizes__building i:nth-child(3) {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2));
+}
+
+.prizes__building i:nth-child(4) {
+  top: calc(var(--d) * var(--u) / -2);
+  height: calc(var(--d) * var(--u));
+  border: calc(1 * var(--u)) solid #352a78;
+  background: #1d1649;
+  transform: translateY(calc(var(--h) * var(--u) * -1)) rotateX(90deg);
+}
+
+/* A billboard. Its middle is its origin; --c is 1% of its width */
+.prizes__board {
+  --tone: #ffc53d;
+  --art: url('/prizes/first.webp');
+  /* all set by the scroll, 0 to 1: lights, mascots rising, words, banknotes; --level counts the stars */
+  --on: 0;
+  --rise-0: 0;
+  --rise-1: 0;
+  --word: 0;
+  --burst: 0;
+  --level: 0;
+  --c: calc(var(--w) * var(--u) / 100);
+  --bw: calc(var(--w) * var(--u));
+  --bh: calc(var(--h) * var(--u));
+  transform: translate3d(calc(var(--x) * var(--spread) * var(--u)), calc(var(--y) * var(--u) * -1), calc(var(--z) * var(--u)))
+    rotateY(calc(var(--yaw) * 1deg));
+}
+
+.prizes__board--second {
+  --tone: #a9d2ff;
+  --art: url('/prizes/second.webp');
+}
+
+.prizes__board--third {
+  --tone: #ff8f5c;
+  --art: url('/prizes/third.webp');
+}
+
+.prizes__back,
+.prizes__frame {
+  top: calc(var(--bh) / -2);
+  left: calc(var(--bw) / -2);
+  width: var(--bw);
+  height: var(--bh);
+}
+
+.prizes__back {
+  background: var(--ink);
+  transform: translateZ(calc(-9 * var(--c)));
+}
+
+/* the glow a lit billboard throws into the night around it */
+.prizes__back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 22px 2px color-mix(in srgb, var(--tone) 60%, transparent), 0 0 calc(22 * var(--c)) calc(2 * var(--c)) color-mix(in srgb, var(--tone) 50%, transparent);
+  opacity: var(--on);
+}
+
+.prizes__frame {
+  border: calc(1.4 * var(--c)) solid color-mix(in srgb, var(--tone) calc(var(--on) * 100%), #1d1649);
+  transform: translateZ(calc(0.6 * var(--c)));
+}
+
+/* neon: the lit frame glows onto the poster */
+.prizes__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 calc(5 * var(--c)) color-mix(in srgb, var(--tone) 80%, transparent);
+  opacity: var(--on);
+}
+
+/* the box around the slats */
+.prizes__edge {
+  top: calc(var(--bh) / -2);
+  left: calc(-4.8 * var(--c));
+  width: calc(9.6 * var(--c));
+  height: var(--bh);
+  background: #2a2160;
+}
+
+.prizes__edge--left {
+  transform: translate3d(calc(var(--bw) / -2), 0, calc(-4.2 * var(--c))) rotateY(90deg);
+}
+
+.prizes__edge--right {
+  transform: translate3d(calc(var(--bw) / 2), 0, calc(-4.2 * var(--c))) rotateY(90deg);
+}
+
+.prizes__edge--top,
+.prizes__edge--bottom {
+  top: calc(-4.8 * var(--c));
+  left: calc(var(--bw) / -2);
+  width: var(--bw);
+  height: calc(9.6 * var(--c));
+}
+
+.prizes__edge--top {
+  transform: translate3d(0, calc(var(--bh) / -2), calc(-4.2 * var(--c))) rotateX(90deg);
+}
+
+.prizes__edge--bottom {
+  background: #17113c;
+  transform: translate3d(0, calc(var(--bh) / 2), calc(-4.2 * var(--c))) rotateX(90deg);
+}
+
+/* Eight three-sided slats, turned by the scroll. A side is 1/8 of the width, so the axis is 3.61% behind it */
+.prizes__slat {
+  top: calc(var(--bh) / -2 + 1.4 * var(--c)); /* inside the frame, so the corners clear it while turning */
+  left: calc((var(--i) * 12.5 - 50) * var(--c));
+  width: calc(12.5 * var(--c));
+  height: calc(var(--bh) - 2.8 * var(--c));
+  transform: translateZ(calc(-3.61 * var(--c))) rotateY(var(--turn, 0deg));
+}
+
+.prizes__slat > div {
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(calc(3.61 * var(--c)));
+}
+
+.prizes__slat > div + div {
+  transform: rotateY(120deg) translateZ(calc(3.61 * var(--c)));
+}
+
+/* Each slat shows its strip of the whole poster: the hero section's painting, recoloured for each place */
+.prizes__poster {
+  top: calc(-1.4 * var(--c));
+  left: calc(var(--i) * -12.5 * var(--c));
+  width: var(--bw);
+  height: var(--bh);
+  background: var(--art) 50% / cover;
+}
+
+.prizes__poster--rank {
+  background: linear-gradient(rgb(11 8 32 / 0.84), rgb(11 8 32 / 0.84)), var(--art) 50% / cover;
+  color: var(--tone);
+  font: 400 calc(38 * var(--c)) / var(--bh) 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  text-align: center;
+}
+
+/* The ledge: a shelf 14% deep along the bottom of the frame */
+.prizes__ledge {
+  top: calc(var(--bh) / 2 - 1.4 * var(--c));
+  left: calc(var(--bw) / -2 - 1 * var(--c));
+  width: calc(102 * var(--c));
+  height: calc(7.4 * var(--c));
+  background: #191240;
+}
+
+.prizes__ledge--front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.2 * var(--c));
+  border: calc(0.5 * var(--c)) solid color-mix(in srgb, var(--tone) calc(var(--on) * 100%), #2a2160);
+  transform: translateZ(calc(14 * var(--c)));
+}
+
+.prizes__ledge--front svg {
+  position: static;
+  width: calc(5 * var(--c));
+  overflow: visible;
+}
+
+.prizes__ledge--front path {
+  fill: #0b0820;
+  stroke: #4a3f8f;
+  stroke-width: 1.4;
+}
+
+.prizes__ledge--front .is-earned path {
+  fill: color-mix(in srgb, #fff clamp(0%, (var(--level) - var(--i)) * 100%, 100%), #0b0820);
+}
+
+.prizes__ledge--top,
+.prizes__ledge--bottom {
+  height: calc(14 * var(--c));
+  background: #2f2570;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg) scaleY(-1);
+}
+
+.prizes__ledge--bottom {
+  background: #0e0a26;
+  transform: translateY(calc(7.4 * var(--c))) rotateX(-90deg) scaleY(-1);
+}
+
+.prizes__ledge--left,
+.prizes__ledge--right {
+  width: calc(14 * var(--c));
+  background: #120d30;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+
+.prizes__ledge--right {
+  transform: translateX(calc(102 * var(--c))) rotateY(-90deg);
+}
+
+/* A mascot comes up from behind the ledge, turning to the front, and ends taller than the frame */
+.prizes__mascot {
+  --rise: var(--rise-0);
+  bottom: calc(var(--bh) / -2 + 1.4 * var(--c));
+  left: calc((var(--left) - 50) * var(--c));
+  width: calc(var(--width) * var(--c));
+  aspect-ratio: var(--ratio);
+  clip-path: inset(-20% -20% 0);
+  transform: translateZ(calc(var(--depth) * var(--c))) rotateY(calc((1 - var(--rise)) * -38deg));
+}
+
+.prizes__mascot + .prizes__mascot {
+  --rise: var(--rise-1);
+}
+
+.prizes__mascot img {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateY(calc((1 - var(--rise)) * 101%));
+}
+
+/* The words swing in like a door, in front of everybody */
+.prizes__words {
+  --edge: #0a0618;
+  bottom: calc(var(--bh) / -2 + 3.4 * var(--c));
+  left: calc(-47 * var(--c));
+  width: calc(94 * var(--c));
+  color: #fff;
+  font-family: 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  opacity: clamp(0, var(--word) * 4, 1);
+  transform-origin: 100% 50%;
+  transform: translateZ(calc(14.5 * var(--c))) rotateY(calc((1 - var(--word)) * 80deg));
+}
+
+.prizes__board--second .prizes__words {
+  text-align: left;
+  transform-origin: 0 50%;
+  transform: translateZ(calc(14.5 * var(--c))) rotateY(calc((1 - var(--word)) * -80deg));
+}
+
+.prizes__board--third .prizes__words {
+  text-align: right;
+}
+
+.prizes__words p,
+.prizes__words strong {
+  display: block;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+  paint-order: stroke fill;
+  -webkit-text-stroke: calc(1.7 * var(--c)) var(--edge);
+  text-shadow: calc(0.5 * var(--c)) calc(0.7 * var(--c)) 0 var(--edge);
+}
+
+.prizes__words p {
+  font-size: calc(6 * var(--c));
+}
+
+.prizes__words b {
+  color: var(--tone);
+  font-size: 1.7em;
+  font-weight: 400;
+}
+
+/* the money, in the green of the game's own counter */
+.prizes__words strong {
+  margin-top: calc(0.6 * var(--c));
+  color: #a4f07a;
+  font-size: calc(17 * var(--c));
+}
+
+.prizes__note {
+  top: calc(-2.6 * var(--c));
+  left: calc(-5.5 * var(--c));
+  width: calc(11 * var(--c));
+  height: calc(5.2 * var(--c));
+  border: calc(0.35 * var(--c)) solid #1d4a34;
+  background:
+    radial-gradient(circle, #2c6b49 calc(1.3 * var(--c)), #cdeeb0 calc(1.35 * var(--c)) calc(1.7 * var(--c)), transparent calc(1.75 * var(--c))),
+    linear-gradient(90deg, #2c6b49 9%, #8fd07f 9% 91%, #2c6b49 91%);
+  opacity: clamp(0, var(--burst) * 12, 1);
+  transform: translate3d(calc(var(--x) * var(--burst) * var(--c)), calc((var(--y) * var(--burst) + 10 * (1 - var(--burst))) * var(--c)), calc((var(--z) * var(--burst) + 2) * var(--c)))
+    rotateX(calc(var(--rx) * var(--burst) * 1deg)) rotateY(calc(var(--ry) * var(--burst) * 1deg));
+}
+
+.prizes__world p,
+.prizes__world b,
+.prizes__world strong {
+  position: static;
+}
+
+/* Scaffolding between the roof and the billboard, front and back */
+.prizes__truss {
+  top: calc(var(--bh) / 2);
+  left: calc(var(--bw) * -0.36);
+  width: calc(var(--bw) * 0.72);
+  height: calc(var(--legs) * var(--u));
+  transform: translateZ(calc(-2 * var(--c)));
+}
+
+.prizes__truss--rear {
+  transform: translateZ(calc(-20 * var(--c)));
+}
+
+.prizes__truss svg {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 
+.prizes__truss path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: calc(1.1 * var(--u));
+  vector-effect: non-scaling-stroke;
+}
+
 .prizes__header {
   position: absolute;
-  top: 0;
-  left: calc(4 * var(--u));
+  z-index: 1;
+  top: 11vh;
+  left: 4.7%;
 }
 
 .prizes__header h2 {
@@ -71,161 +459,34 @@
 
 .prizes__header p {
   max-width: 19em;
-  margin: calc(1.4 * var(--u)) 0 0;
-  color: #fff;
+  margin: calc(1.2 * var(--u)) 0 0;
   font-size: clamp(1rem, calc(1.55 * var(--u)), 1.7rem);
   line-height: 1.4;
 }
 
-.prizes__boards {
+.prizes__list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.prizes__board {
-  --tone: #f3c969;
-  --on: 0; /* 0 dark, 1 fully lit; set by the scroll */
-  position: absolute;
-  box-sizing: border-box;
-  container-type: inline-size;
-}
-
-.prizes__board--first {
-  --title: 5.2cqw;
-  left: calc(60 * var(--u));
-  bottom: calc(32 * var(--u));
-  width: calc(37 * var(--u));
-  height: calc(19 * var(--u));
-}
-
-.prizes__board--second {
-  --tone: #d5d9e6;
-  left: calc(33 * var(--u));
-  bottom: calc(23 * var(--u));
-  width: calc(26 * var(--u));
-  height: calc(13.4 * var(--u));
-}
-
-.prizes__board--third {
-  --tone: #e59a63;
-  left: calc(3.5 * var(--u));
-  bottom: calc(14 * var(--u));
-  width: calc(26 * var(--u));
-  height: calc(13.4 * var(--u));
-}
-
-/* The poster: a dark wedge for the trophy, the rest in the metal of the place. Dark until --on rises */
-.prizes__face {
-  position: relative;
-  --light: rgb(255 246 220 / 0.45); /* from the three lamps */
-  display: grid;
-  grid-template-columns: 31cqw 1fr;
-  align-items: center;
-  box-sizing: border-box;
-  height: 100%;
-  border: 1.4cqw solid #0b0820;
-  background:
-    radial-gradient(17cqw 34cqw at 16.7% 0, var(--light), transparent),
-    radial-gradient(17cqw 34cqw at 50% 0, var(--light), transparent),
-    radial-gradient(17cqw 34cqw at 83.3% 0, var(--light), transparent),
-    linear-gradient(103deg, #17123a 33%, var(--tone) 33.2%);
-  color: #120d2b;
-  filter: brightness(calc(0.2 + 0.8 * var(--on))) saturate(calc(0.6 + 0.4 * var(--on)));
-}
-
-.prizes__face img {
-  justify-self: center;
-  width: 25cqw;
-}
-
-.prizes__face div {
-  padding-left: 6.5cqw;
-}
-
-.prizes__face p {
-  margin: 0;
-  font-size: var(--title, 4.4cqw);
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.prizes__face b {
-  margin-right: 0.15em;
-  font: 400 2em / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
-}
-
-.prizes__face strong {
-  display: block;
-  margin-top: 2.4cqw;
-  font: 400 15.6cqw / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
-  white-space: nowrap;
-}
-
-/* Lamps on arms above the poster */
-.prizes__lamps {
-  position: absolute;
-  inset: -5cqw 0 0;
-  display: flex;
-  justify-content: space-around;
-  opacity: calc(0.25 + 0.75 * var(--on));
-  pointer-events: none;
-}
-
-.prizes__lamps i {
-  position: relative;
-  width: 7cqw;
-  height: 2cqw;
-  border-radius: 1cqw 1cqw 0 0;
-  background: #fff3d0;
-}
-
-/* The arm */
-.prizes__lamps i::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: calc(50% - 0.3cqw);
-  width: 0.6cqw;
-  height: 3cqw;
-  background: #0b0820;
-}
-
-/* the glow a lit billboard throws into the night around it */
-.prizes__board::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  box-shadow: 0 0 22cqw 2cqw color-mix(in srgb, var(--tone) 55%, transparent);
-  opacity: var(--on);
-}
-
-/* Phones: the three billboards share one tall pair of posts, first place on top */
+/* Phones: a closer billboard, and the city pushed together so all of it fits */
 @media (max-width: 800px) {
-  .prizes__scene {
-    padding: 10vh 1.25rem 0;
+  .prizes {
+    --u: 1.28vw;
+    --spread: 0.62; /* NARROW in Prizes.tsx */
   }
 
-  .prizes__skyline {
-    width: 230%;
-    max-width: none;
-  }
-
-  .prizes__stage {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-    height: 100%;
-  }
-
-  .prizes__city {
-    display: none;
+  /* the camera passes closer to the other billboards here, so their banknotes are gone by then */
+  .prizes__note {
+    opacity: clamp(0, min(var(--burst) * 12, (1 - var(--burst)) * 6), 1);
   }
 
   .prizes__header {
-    position: static;
+    left: 1.25rem;
   }
 
   .prizes__header h2 {
@@ -236,51 +497,11 @@
     margin-top: 0.6rem;
     font-size: 1.05rem;
   }
-
-  .prizes__boards {
-    --w: min(100vw - 2.5rem, 38vh, (100vh - 20rem) * 0.66); /* the widest board; all three have to fit under the title */
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 3.6vh;
-    padding-bottom: 7vh;
-  }
-
-  /* the posts, down to the street */
-  .prizes__boards::before {
-    content: '';
-    position: absolute;
-    top: 2rem;
-    bottom: 0;
-    width: calc(var(--w) * 0.5);
-    border: solid #0b0820;
-    border-width: 0 7px;
-  }
-
-  .prizes__board {
-    position: relative;
-    inset: auto;
-    width: var(--w);
-    height: auto;
-    aspect-ratio: 1.95;
-  }
-
-  .prizes__board--second {
-    width: calc(var(--w) * 0.88);
-  }
-
-  .prizes__board--third {
-    width: calc(var(--w) * 0.76);
-  }
 }
 
-/* No pinning: one screen with every billboard lit */
+/* No flight: one screen with all three prizes */
 @media (prefers-reduced-motion: reduce) {
   .prizes {
     height: auto;
-  }
-
-  .prizes__board {
-    --on: 1 !important; /* over the value the scroll sets */
   }
 }
