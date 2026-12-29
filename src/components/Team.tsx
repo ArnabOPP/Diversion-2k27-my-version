@@ -12,7 +12,7 @@ interface Member {
 
 const MEMBERS: Member[] = [
   { name: 'Ahir', role: 'Lead Organizer', photo: 'team/lead-organizer.webp', look: { hair: 'swept', skin: ['#f0c3a0', '#a86a48'], jacket: ['#2f4a86', '#101c3c'], hairTone: '#5a3a28' } },
-  { name: 'Diptomoy', role: 'Lead Organizer', photo: 'team/lead-organizer-2.webp', look: { hair: 'long', skin: ['#f6d0b4', '#bd8160'], jacket: ['#c2456a', '#6a1c3a'], hairTone: '#7a4526', flip: true } },
+  { name: 'Diptomoy', role: 'Lead Organizer', photo: 'team/diptomoy.webp', look: { hair: 'long', skin: ['#f6d0b4', '#bd8160'], jacket: ['#c2456a', '#6a1c3a'], hairTone: '#7a4526', flip: true } },
   { name: 'Swarupa', role: 'Social Media', photo: 'team/swarupa.webp', look: { hair: 'curly', skin: ['#e8b48c', '#96603c'], jacket: ['#1f6b63', '#08302e'], hairTone: '#3f2a1e' } },
   { name: 'Sampurnaa', role: 'Media', photo: 'team/sampurna.webp', look: { hair: 'bob', skin: ['#d9a077', '#85502f'], jacket: ['#d98a2b', '#7c4310'], hairTone: '#33211a' } },
   { name: 'Parigya', role: 'PR', photo: 'team/parigya.webp', look: { hair: 'buzz', skin: ['#8d5a3c', '#432617'], jacket: ['#5b3a8c', '#22123f'], hairTone: '#241a16', flip: true } },
