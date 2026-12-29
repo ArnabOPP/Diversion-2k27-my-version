@@ -1,10 +1,8 @@
-import './About.css' // shares the section background, the slide-over and the heading styles
+import { useState } from 'react'
+import './About.css' // shares the section background and the heading styles
 import './Faq.css'
 
-const MLH_CODE_OF_CONDUCT = 'https://mlh.io/code-of-conduct'
-
-// Questions and answers, as supplied. `link` turns the answer's last words into a link.
-const QUESTIONS: { q: string; a: string; link?: { label: string; href: string } }[] = [
+const QUESTIONS = [
   {
     q: 'What is Diversion?',
     a: 'Diversion, the annual flagship hackathon organized by the ACM Student Chapter of IEM Kolkata, has been a prestigious event since its inception in 2017.',
@@ -14,10 +12,6 @@ const QUESTIONS: { q: string; a: string; link?: { label: string; href: string } 
     a: 'Click on the Apply with Devfolio button at the top to register for Diversion.',
   },
   {
-    q: 'Is usage of prior work allowed?',
-    a: 'No prior work should be used for demonstration in the event.',
-  },
-  {
     q: 'Is Diversion 2K27 offline or online?',
     a: 'Diversion 2K27 is an offline 36-hour long hackathon.',
   },
@@ -25,53 +19,43 @@ const QUESTIONS: { q: string; a: string; link?: { label: string; href: string } 
     q: 'How many members can participate in one team?',
     a: 'A maximum of 4 members are allowed in a team. Solo participation is also allowed.',
   },
-  {
-    q: 'What kind of projects are encouraged by Diversion 2K27?',
-    a: 'Diversion 2K27 encourages projects from various domains, including Web Development, App Development, Web3 & Blockchain, Artificial Intelligence, Machine Learning, Augmented Reality, and Cloud Computing.',
-  },
-  {
-    q: 'Is Diversion 2K27 designed as a free event?',
-    a: 'Yes, Diversion 2K27 is designed as a totally free event, and for participants with a passion for technology.',
-  },
-  {
-    q: 'Click to check out the MLH code of conduct',
-    a: 'Click there to check out the MLH Code Of Conduct.',
-    link: { label: 'MLH Code Of Conduct', href: MLH_CODE_OF_CONDUCT },
-  },
 ]
 
 interface FaqProps {
   id?: string
 }
 
+// Four lines of a fixed height, so the list does not move under the mouse when an answer shows.
+// The answer shows on hover, on keyboard focus, or with a tap on touch screens.
 export default function Faq({ id = 'faq' }: FaqProps) {
+  const [open, setOpen] = useState<number | null>(null)
+
   return (
     <section id={id} className="about about--last faq">
       <div className="faq__inner">
         <div className="faq__intro">
-          <h2 className="about__title">FAQ</h2>
+          <h2 className="about__title faq__title">FAQ</h2>
           <h3 className="about__tagline">{'Got questions?\nWe have answers.'}</h3>
         </div>
 
-        <div className="faq__list">
+        <div className="faq__list" onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(null)}>
           {QUESTIONS.map((item, i) => (
-            <details key={item.q} className="faq__item" open={i === 0}>
-              <summary>
-                <span className="faq__q">{item.q}</span>
-                <span className="faq__icon" aria-hidden="true" />
-              </summary>
-              <p className="faq__a">
-                {item.a}
-                {item.link && (
-                  <>
-                    {' '}
-                    <a href={item.link.href} target="_blank" rel="noopener noreferrer">
-                      {item.link.label}
-                    </a>
-                  </>
-                )}
-              </p>
-            </details>
+            <button
+              key={item.q}
+              type="button"
+              className={`faq__row${open === i ? ' is-open' : ''}`}
+              aria-expanded={open === i}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
+              onPointerUp={(e) => e.pointerType !== 'mouse' && setOpen(open === i ? null : i)}
+              onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(i)}
+              onBlur={() => setOpen((now) => (now === i ? null : now))}
+            >
+              <span className="faq__q">{item.q}</span>
+              <span className="faq__a" aria-hidden={open !== i}>
+                <span>{item.a}</span>
+              </span>
+              <span className="faq__icon" aria-hidden="true" />
+            </button>
           ))}
         </div>
       </div>
