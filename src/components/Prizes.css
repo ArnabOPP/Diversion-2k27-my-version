@@ -121,6 +121,7 @@
 }
 
 .prizes__tracks {
+  scroll-margin-top: 30vh; /* the Tracks link stops with the card in view, not at the very top edge */
   display: flex;
   align-items: center;
   justify-content: space-between;

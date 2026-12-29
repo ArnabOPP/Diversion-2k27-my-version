@@ -35,6 +35,11 @@ function currentIndex(): number {
   return found
 }
 
+function scrollToSection(target: string | null) {
+  if (!target) window.scrollTo({ top: 0, behavior: 'smooth' })
+  else document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 interface Props {
   open: boolean
   onClose: () => void
@@ -60,10 +65,7 @@ export default function Menu({ open, onClose }: Props) {
     e.preventDefault()
     onClose()
     // wait a moment so the scroll lock is released before scrolling
-    window.setTimeout(() => {
-      if (!target) window.scrollTo({ top: 0, behavior: 'smooth' })
-      else document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 60)
+    window.setTimeout(() => scrollToSection(target), 60)
   }
 
   return (
@@ -113,5 +115,73 @@ export default function Menu({ open, onClose }: Props) {
         </ul>
       </nav>
     </div>
+  )
+}
+
+// The main links, always visible at the top of the landing screen.
+// Tracks points at the track winners card in Prizes until the tracks have a section of their own.
+const TOP_LINKS = [
+  { label: 'About', target: 'about' },
+  { label: 'Tracks', target: 'tracks' },
+  { label: 'Prizes', target: 'prizes' },
+  { label: 'FAQ', target: 'faq' },
+]
+
+export function TopLinks({ hidden }: { hidden: boolean }) {
+  return (
+    <nav className={`site-header__links${hidden ? ' is-hidden' : ''}`} aria-label="Main links">
+      {TOP_LINKS.map((link) => (
+        <a
+          key={link.target}
+          href={`#${link.target}`}
+          onClick={(e) => {
+            e.preventDefault()
+            scrollToSection(link.target)
+          }}
+        >
+          {link.label.toUpperCase()}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+// Laptop version: a small see-through list under the menu button. The page stays visible and scrollable behind it.
+export function QuickMenu({ open, onClose }: Props) {
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    if (!open) return
+    const update = () => setActive(currentIndex())
+    update()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
+
+  return (
+    <nav className={`quick-menu${open ? ' quick-menu--open' : ''}`} aria-label="Quick menu">
+      <ul className="quick-menu__list">
+        {ITEMS.map((item, i) => (
+          <li key={item.label}>
+            <a
+              className={i === active ? 'is-active' : undefined}
+              href={item.target ? `#${item.target}` : '#'}
+              onClick={(e) => {
+                e.preventDefault()
+                onClose()
+                scrollToSection(item.target)
+              }}
+            >
+              {item.label.toUpperCase()}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

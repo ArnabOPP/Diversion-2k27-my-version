@@ -59,9 +59,36 @@
   height: 3.8vw; /* the ACM logo is drawn a little larger than the two campus logos */
 }
 
+/* About, Tracks, Prizes, FAQ: level with the logos, clear of the menu button and the list it opens */
+.site-header__links {
+  position: absolute;
+  z-index: 48;
+  right: max(14.5vw, calc(3.6vw + 150px));
+  top: 6vh;
+  height: 4.65vw;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.2vw, 2.6rem);
+}
+
+.site-header__links a {
+  padding: 0.4rem 0;
+  font: 400 clamp(1rem, 1.6vw, 1.9rem) / 1.2 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  letter-spacing: 0.02em;
+  color: #1d1b38;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-header__links a:hover,
+.site-header__links a:focus-visible {
+  color: #fff;
+}
+
 /* Fade the header away while the menu is open so it doesn't show through the menu's fade-in */
 .site-header__logo,
 .site-header__partners,
+.site-header__links,
 .site-header__menu {
   transition: opacity 0.3s ease;
 }

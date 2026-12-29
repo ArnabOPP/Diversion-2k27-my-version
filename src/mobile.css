@@ -49,6 +49,20 @@
     height: 7.2vw;
   }
 
+  /* a row of its own under the logos */
+  .site-header__links {
+    left: 4%;
+    right: 4%;
+    top: calc(2.4vh + 10.4vw);
+    height: auto;
+    justify-content: center;
+    gap: 6vw;
+  }
+
+  .site-header__links a {
+    font-size: 4.2vw;
+  }
+
   .site-header__menu {
     right: 5%;
     top: 3.2%;

@@ -103,7 +103,7 @@ export default function Prizes({ id = 'prizes' }: PrizesProps) {
           ))}
         </ul>
 
-        <div className="prizes__tracks">
+        <div id="tracks" className="prizes__tracks">
           <div>
             <span className="prizes__tracks-label">TRACK WINNERS</span>
             <p>Every track has its own winner, and every track winner takes home a prize.</p>
