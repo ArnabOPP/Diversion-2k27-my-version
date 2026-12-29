@@ -3,8 +3,8 @@ import './HeroStory.css'
 
 // The storyboard, in order. `value` is the big first line; a \n in a title starts a new line.
 // The pictures are square with a transparent background and the artwork centred. Each step also has a Kolkata skyline
-// behind it (story-skyline-1.svg and so on, in the same order): Howrah Bridge; Victoria Memorial and St Paul's Cathedral;
-// Vidyasagar Setu
+// behind it (story-skyline-1.svg and so on, in the same order): Howrah Bridge; Dakshineswar Temple and
+// New Market; Victoria Memorial and St Paul's Cathedral
 const STEPS: { value: string; title: string; text: string; picture: string }[] = [
   { value: '500+', title: 'Hackers', text: 'Building side by side at IEM Gurukul Campus.', picture: '/story-1.webp' },
   { value: '6K+', title: 'Registrations', text: 'Everybody wants in on Diversion.', picture: '/story-2.webp' },
