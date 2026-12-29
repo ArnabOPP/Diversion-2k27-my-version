@@ -10,14 +10,18 @@ const TIERS: { name: string; className: string; boxes: number; logos?: string[] 
 ]
 const COMMUNITY_BOXES = 16 // 4 x 4
 
-// They fill the first community boxes. on: the background the logo was drawn for
-const COMMUNITY: { name: string; file: string; on: 'dark' | 'light' }[] = [
+// They fill the first community boxes. on: the background the logo was drawn for ('full': the picture brings its own)
+const COMMUNITY: { name: string; file: string; on: 'dark' | 'light' | 'full' }[] = [
   { name: 'IgniteX', file: 'ignitex', on: 'dark' },
   { name: 'RCCTechZ', file: 'rcctechz', on: 'light' },
   { name: 'Debuggers United', file: 'debuggers-united', on: 'dark' },
   { name: 'Titanium Robotics', file: 'titanium-robotics', on: 'light' },
   { name: 'Google Developer Student Clubs, RCC Institute of Information Technology', file: 'gdsc-rcciit', on: 'light' },
   { name: 'The Code Bird', file: 'the-code-bird', on: 'dark' },
+  { name: 'ETH Kolkata', file: 'eth-kolkata', on: 'full' },
+  { name: 'ENGImitra', file: 'engimitra', on: 'dark' },
+  { name: 'NEX', file: 'nex', on: 'dark' },
+  { name: 'Builder Base', file: 'builder-base', on: 'full' },
 ]
 
 interface PartnersProps {
