@@ -1,9 +1,9 @@
 /* Tall section: hero and storyboard stay pinned while scrolling through it.
-   Height = 1 viewport (pinned) + 0.8 (cross-fade) + 5 x 0.4 (pictures at rest) + 4 (changes between them)
+   Height = 1 viewport (pinned) + 0.8 (cross-fade) + 3 x 0.4 (pictures at rest) + 2 (changes between them)
    + 1 (About slides over). The distances are set in HeroStory.tsx */
 .hero-story {
   position: relative;
-  height: 880vh;
+  height: 600vh;
   background: #000;
 }
 
@@ -24,7 +24,13 @@
   opacity: 0;
   pointer-events: none;
   color: #f1e9fb;
-  background: linear-gradient(180deg, #101022 0%, #0a0815 100%); /* the dark purple at the top of the footer */
+  /* The sky of the hero picture (colours sampled from hero bg.png): dark at the top so the words stay readable, then
+     periwinkle, lavender and pink at the horizon, then the ground the words stand on */
+  --ground: 22vh;
+  background:
+    linear-gradient(180deg, #1b1240, #0d0a22 60%, #07061a) bottom / 100% var(--ground) no-repeat,
+    linear-gradient(180deg, #101022 0%, #15123a 34%, #201a55 50%, #33297a 60%, #5a4bb0 70%, #7d89ff 79%, #b49fff 88%, #eab0ff 96%, #ffd2ec 100%)
+      top / 100% calc(100% - var(--ground) + 1px) no-repeat #07061a;
   font-family: 'DM Sans', system-ui, sans-serif;
 }
 
@@ -40,6 +46,17 @@
   margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
 }
 
+/* The skyline of a step, standing on the horizon. Its landmarks are at the sides, clear of the picture */
+.hero-story__skyline {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--ground) - 1px);
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 0 100% 0); /* until the script has positioned it */
+  will-change: transform; /* its own layer, drawn once */
+}
+
 /* One screen of words per step: number and title at the top left, text at the bottom right */
 .hero-story__panel {
   position: absolute;
@@ -53,6 +70,7 @@
   top: 9vh;
   font-family: 'Pricedown', 'Bowlby One', Impact, sans-serif;
   opacity: var(--title, 1);
+  text-shadow: 0 0 0.4em rgb(16 5 25 / 0.55); /* keeps it readable while it crosses the sunset */
   transform: translateY(var(--travel, 0));
   will-change: transform;
 }
@@ -107,8 +125,17 @@
 
 @media (max-width: 800px) {
   .hero-story__picture {
-    --size: min(86vw, 48vh);
-    top: 54%;
+    --size: min(86vw, 38vh);
+    top: 46%;
+  }
+
+  .hero-story__layer--story {
+    --ground: 20vh;
+  }
+
+  .hero-story__skyline {
+    width: 230%; /* zooms in on the landmark at the left */
+    max-width: none;
   }
 
   .hero-story__heading {
@@ -118,5 +145,13 @@
   .hero-story__panel p {
     bottom: 9vh;
     font-size: 1.35rem;
+  }
+}
+
+/* Short phones: a little more room under the three-line heading */
+@media (max-width: 800px) and (max-height: 700px) {
+  .hero-story__picture {
+    --size: min(86vw, 35vh);
+    top: 48%;
   }
 }

@@ -2,20 +2,20 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import './HeroStory.css'
 
 // The storyboard, in order. `value` is the big first line; a \n in a title starts a new line.
-// The pictures are square with a transparent background and the artwork centred
+// The pictures are square with a transparent background and the artwork centred. Each step also has a Kolkata skyline
+// behind it (story-skyline-1.svg and so on, in the same order): Howrah Bridge; Victoria Memorial and St Paul's Cathedral;
+// Vidyasagar Setu
 const STEPS: { value: string; title: string; text: string; picture: string }[] = [
   { value: '500+', title: 'Hackers', text: 'Building side by side at IEM Gurukul Campus.', picture: '/story-1.webp' },
   { value: '6K+', title: 'Registrations', text: 'Everybody wants in on Diversion.', picture: '/story-2.webp' },
   { value: 'Endless', title: 'Networking\nOpportunities', text: 'Meet fellow builders and make new connections.', picture: '/story-3.webp' },
-  { value: 'Cool', title: 'Swags', text: 'Goodies to remember Diversion by.', picture: '/story-4.webp' },
-  { value: '550$', title: 'Prize pool', text: 'Up for grabs for the boldest builds.', picture: '/story-5.webp' },
 ]
 
 const SMOOTHING = 0.13 // 0-1: how much of the gap to the scroll position closes every 1/60 s
 // Scroll distances in viewport heights. Their total sets the section's height in HeroStory.css
 const ENTER_VH = 0.8 // cross-fade from the hero to the first picture
 const REST_VH = 0.4 // each picture holds still for this long; the change to the next one then takes exactly 1
-const FADE_VH = 0.6 // at the very end the storyboard fades out, as About slides over it
+const FADE_VH = 0.9 // at the very end the storyboard fades out, as About slides over it
 
 const ROWS = 26 // each picture is cut into this many strips
 const BAND = 6 // strips below the line that are still changing over
@@ -48,6 +48,7 @@ export default function HeroStory({ children }: Props) {
     const ctx = canvas?.getContext('2d')
     if (!section || !hero || !story || !line || !canvas || !ctx) return
 
+    const skylines = [...story.querySelectorAll<HTMLElement>('.hero-story__skyline')]
     const panels = [...story.querySelectorAll<HTMLElement>('.hero-story__panel')]
     const smoothing = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : SMOOTHING
 
@@ -59,7 +60,9 @@ export default function HeroStory({ children }: Props) {
     let fitted: HTMLCanvasElement[] = [] // the images at the size they are shown, so that drawing them is a plain copy
     let fittedFor = ''
     const phone = window.matchMedia(PHONE)
-    const loaded = () => images.filter((image) => image.naturalWidth).length
+    // The size is known before the whole file has arrived, so check for both
+    const isLoaded = (image: HTMLImageElement) => image.complete && image.naturalWidth > 0
+    const loaded = () => images.filter(isLoaded).length
     let current: number | null = null
     let drawn = ''
     let frame = 0
@@ -77,7 +80,7 @@ export default function HeroStory({ children }: Props) {
           const copy = document.createElement('canvas')
           copy.width = copy.height = size
           const to = copy.getContext('2d')
-          if (to && image.naturalWidth) {
+          if (to && isLoaded(image)) {
             to.imageSmoothingQuality = 'high'
             to.drawImage(image, 0, 0, size, size)
           }
@@ -148,6 +151,17 @@ export default function HeroStory({ children }: Props) {
         panel.style.setProperty('--travel', `${travel}px`)
         panel.style.setProperty('--title', String(leaving && !phone.matches ? 1 - clamp((progress - 0.25) / 0.4) : 1))
       })
+      // The skylines switch at the line too, except that the last one stays until it has faded out behind About.
+      // The others are cut away rather than hidden, so the browser has them ready before they are needed
+      skylines.forEach((skyline, i) => {
+        const bottom = skyline.offsetTop + skyline.offsetHeight
+        const last = from === STEPS.length - 1
+        const cut =
+          i === from ? (last ? '0' : `0 0 ${Math.max(0, bottom - lineY)}px 0`)
+          : i === from + 1 ? `${Math.max(0, lineY - skyline.offsetTop)}px 0 0 0`
+          : '0 0 100% 0'
+        skyline.style.clipPath = `inset(${cut})`
+      })
       drawPicture(from, from + 1, lineY)
     }
 
@@ -171,6 +185,9 @@ export default function HeroStory({ children }: Props) {
           </ul>
 
           <div aria-hidden="true">
+            {STEPS.map((s, i) => (
+              <img key={s.title} className="hero-story__skyline" src={`/story-skyline-${i + 1}.svg`} alt="" />
+            ))}
             <canvas ref={canvasRef} className="hero-story__picture" />
             {STEPS.map((s) => (
               <div key={s.title} className="hero-story__panel">
