@@ -1,0 +1,387 @@
+/* The sponsors' building: a square block, --w wide and --h tall, that the scroll turns round (PartnerTower.tsx) */
+.tower {
+  --h: 60vh;
+  --w: min(82vw, 112vh);
+  --sign: calc(var(--h) * 0.17); /* the band with the tier's name */
+  --pier: calc(var(--w) * 0.022); /* the masonry around and between the shops */
+  --deep: calc(var(--w) * 0.075); /* how far a shop goes in. The corner pillars are as wide, or the shops of two sides would meet */
+  height: calc((1 + var(--pinned)) * 100vh);
+  margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem)); /* past the section's side padding, to the screen edges */
+}
+
+.tower__panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 9vh 1.25rem 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.partners .tower .about__tagline {
+  margin: 1rem 0 0;
+}
+
+.tower__view {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  align-self: stretch;
+  margin-inline: -1.25rem;
+  padding-bottom: 3vh;
+  perspective: calc(var(--w) * 1.9);
+  perspective-origin: 50% 40%;
+}
+
+.tower__world,
+.tower__side,
+.tower__shops,
+.tower__shop,
+.tower__room {
+  transform-style: preserve-3d;
+}
+
+.tower__world {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  will-change: transform;
+}
+
+.tower__side {
+  --tier: #e8e4c8;
+  --lit: 0; /* 1 when it faces the visitor */
+  --light: 0; /* how much light the shutters let out */
+  position: absolute;
+  inset: 0;
+  transform: rotateY(calc(var(--s) * 90deg)) translateZ(calc(var(--w) / 2));
+}
+
+.tower__side--title {
+  --tier: #f7a8c9;
+}
+
+.tower__side--gold {
+  --tier: #f3c969;
+}
+
+.tower__side--silver {
+  --tier: #cfd3de;
+}
+
+/* The wall: masonry on all four sides of the shops, which show through the hole in the middle */
+.tower__facade {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--deep) solid #241c55;
+  border-top: 0;
+  border-bottom-width: calc(var(--pier) * 1.6);
+  border-bottom-color: #17113c;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.tower__facade h4 {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: var(--sign);
+  margin: 0 calc(-1 * var(--deep));
+  border-block: calc(var(--pier) * 0.28) solid #3d3286;
+  background: #1a1444;
+  color: color-mix(in srgb, var(--tier) calc(28% + 72% * var(--lit)), #2a2160);
+  font: 400 min(calc(var(--h) * 0.105), calc(var(--w) * 0.09)) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  text-shadow: 0 0 0.5em color-mix(in srgb, var(--tier) calc(60% * var(--lit)), transparent);
+}
+
+/* a neon tube on each corner pillar */
+.tower__facade::before,
+.tower__facade::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--sign) + var(--h) * 0.06);
+  bottom: calc(var(--h) * 0.05);
+  left: calc(var(--deep) * -0.56);
+  width: calc(var(--deep) * 0.1);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--tier) calc(20% + 80% * var(--lit)), #2a2160);
+  box-shadow: 0 0 calc(var(--deep) * 0.3) color-mix(in srgb, var(--tier) calc(65% * var(--lit)), transparent);
+}
+
+.tower__facade::after {
+  right: calc(var(--deep) * -0.56);
+  left: auto;
+}
+
+.tower__shops {
+  position: absolute;
+  inset: var(--sign) var(--deep) calc(var(--pier) * 1.6);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tower__shop {
+  --up: 0.05; /* how far its shutter is up */
+  position: relative;
+}
+
+.tower__frame {
+  position: absolute;
+  inset: 0;
+  border: calc(var(--pier) / 2) solid #241c55;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tier) calc(20% + 45% * var(--lit)), #241c55);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.tower__room {
+  position: absolute;
+  inset: calc(var(--pier) / 2);
+}
+
+/* Inside a shop: warm light from the ceiling, fading towards the front */
+.tower__wall {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.tower__wall--back {
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  background: radial-gradient(85% 90% at 50% 0, color-mix(in srgb, var(--tier) 62%, #fff), color-mix(in srgb, var(--tier) 62%, #2b1c56) 55%, #2b1c56);
+  transform: translateZ(calc(-1 * var(--deep)));
+}
+
+.tower__shop[data-open] .tower__wall--back {
+  place-items: center;
+  background: radial-gradient(75% 80% at 50% 45%, #232a5e, #0e1130);
+}
+
+.tower__logo {
+  position: absolute;
+  inset: 16% 9%;
+  width: 82%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.tower__draped {
+  position: absolute;
+  bottom: 0;
+  left: 7%;
+  width: 86%;
+  height: 39%;
+  color: color-mix(in srgb, var(--tier) 72%, #7a2f63);
+}
+
+.tower__wall--left,
+.tower__wall--right {
+  top: 0;
+  bottom: 0;
+  width: var(--deep);
+  background: linear-gradient(to right, #1b1444, color-mix(in srgb, var(--tier) 45%, #2b1c56));
+}
+
+.tower__wall--left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.tower__wall--right {
+  right: 0;
+  background: linear-gradient(to left, #1b1444, color-mix(in srgb, var(--tier) 45%, #2b1c56));
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+.tower__wall--floor,
+.tower__wall--ceiling {
+  right: 0;
+  left: 0;
+  height: var(--deep);
+}
+
+.tower__wall--floor {
+  bottom: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--tier) 30%, #1b1444), color-mix(in srgb, var(--tier) 65%, #2b1c56));
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+}
+
+.tower__wall--ceiling {
+  top: 0;
+  background: #1b1444;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+
+/* The rolling shutter. It slides up behind the wall, and pointing at it pulls it up a little further */
+.tower__opening {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  transform: translateZ(-2px);
+}
+
+.tower__shutter {
+  --rib: max(9px, 5cqh);
+  position: absolute;
+  inset: 0;
+  border-bottom: max(5px, 3.4cqh) solid color-mix(in srgb, var(--tier) 55%, #37306f);
+  box-sizing: border-box;
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.1) 46%, transparent 62%),
+    repeating-linear-gradient(to bottom, #5a5299 0 1px, #433b80 2px, #2f2866 calc(var(--rib) - 2px), #191340 calc(var(--rib) - 1px) var(--rib));
+  transform: translateY(calc(var(--up) * -100%));
+  transition: translate 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .tower__shop:hover .tower__shutter {
+    translate: 0 -14%;
+  }
+}
+
+/* painted across the ribs, low enough to stay in view when the shutter is half up */
+.tower__shutter span {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  translate: -50% -50%;
+  color: color-mix(in srgb, var(--tier) 88%, #fff);
+  font: 400 min(12.4cqw, 26cqh) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  text-shadow: 0 0.04em 0 #191340, 0 0 0.04em #191340;
+  white-space: nowrap;
+}
+
+/* Light from under the shutters, on the pavement */
+.tower__spill {
+  position: absolute;
+  top: 100%;
+  right: var(--deep);
+  left: var(--deep);
+  height: calc(var(--w) * 0.2);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--tier) 75%, transparent), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  opacity: calc(var(--light) * min(0.85, var(--lit) * 1.7)); /* none from the sides seen edge-on */
+  transform-origin: 50% 0;
+  transform: translateY(-1px) rotateX(90deg);
+}
+
+.tower__pavement,
+.tower__roof {
+  position: absolute;
+  left: 50%;
+  width: calc(var(--w) * 1.5);
+  height: calc(var(--w) * 1.5);
+  margin: calc(var(--w) * -0.75) 0 0 calc(var(--w) * -0.75);
+}
+
+.tower__pavement {
+  top: 100%;
+  background: radial-gradient(closest-side, #2c2468 62%, transparent);
+  transform: rotateX(90deg);
+}
+
+.tower__roof {
+  top: 0;
+  box-sizing: border-box;
+  width: calc(var(--w) * 1.03);
+  height: calc(var(--w) * 1.03);
+  margin: calc(var(--w) * -0.515) 0 0 calc(var(--w) * -0.515);
+  border: calc(var(--pier) * 0.9) solid #4a3f96;
+  background: #1d1649;
+  transform: rotateX(90deg);
+}
+
+/* Phones: a narrower building, so the shops of a tier stack up */
+@media (max-width: 800px) {
+  .tower {
+    --h: min(60vh, 128vw);
+    --w: calc(100vw - 4rem);
+    --sign: calc(var(--h) * 0.14);
+    --pier: 10px;
+  }
+
+  .tower__panel {
+    padding-top: 10vh;
+  }
+
+  .partners .tower .about__tagline {
+    font-size: 1.15rem;
+  }
+
+  .tower__side--elite .tower__shops,
+  .tower__side--gold .tower__shops {
+    grid-auto-flow: row;
+    grid-auto-rows: 1fr;
+  }
+
+  .tower__side--silver .tower__shops {
+    grid-template: 1fr 1fr / 1fr 1fr;
+    grid-auto-flow: row;
+  }
+}
+
+/* No turning: the four sides one below the other, shutters halfway up */
+@media (prefers-reduced-motion: reduce) {
+  .tower {
+    height: auto;
+  }
+
+  .tower__panel {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .tower__view {
+    perspective: none;
+    padding-top: 3rem;
+  }
+
+  .tower__world {
+    display: grid;
+    gap: 2.5rem;
+    height: auto;
+  }
+
+  .tower__side {
+    --lit: 1;
+    position: relative;
+    height: var(--h);
+    transform: none;
+  }
+
+  .tower__shop {
+    --up: 0.42;
+  }
+
+  .tower__shop[data-open] {
+    --up: 1;
+  }
+
+  .tower__pavement,
+  .tower__roof,
+  .tower__spill,
+  .tower__wall:not(.tower__wall--back) {
+    display: none;
+  }
+
+  .tower__shutter {
+    transition: none;
+  }
+}

@@ -162,12 +162,6 @@
   .partners .about__tagline {
     white-space: normal;
   }
-
-  /* the tier rows set their column count inline; fewer, bigger boxes fit a phone */
-  .partners__tier--gold .partners__grid,
-  .partners__tier--silver .partners__grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
 }
 
 @media (max-width: 800px) {
