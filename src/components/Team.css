@@ -11,10 +11,9 @@
     #21264d;
 }
 
-/* Taller than the screen by the distance the strip travels (--travel is set in Team.tsx): the panel stays pinned
-   while scrolling down moves the strip sideways, then the page carries on */
+/* The panel stays pinned while scrolling down goes through the members, 40% of a screen each, then the page carries on */
 .team__track {
-  height: calc(100vh + var(--travel, 0px));
+  height: calc(100vh + var(--members) * 40vh);
 }
 
 .team__panel {
@@ -163,17 +162,9 @@
   width: 100%;
 }
 
-/* Colour comes in on the hovered column (or the one picked by swiping or by keyboard) */
-.has-cursor .is-active .team__portrait,
-.team__stage:focus-visible .is-active .team__portrait,
-.team__link:focus-visible .team__portrait {
+/* Colour comes in on the active column, whether scrolling, the mouse, a swipe or the keyboard picked it */
+.is-active .team__portrait {
   filter: grayscale(0);
-}
-
-@media (hover: none) {
-  .is-active .team__portrait {
-    filter: grayscale(0);
-  }
 }
 
 @media (max-width: 800px) {
