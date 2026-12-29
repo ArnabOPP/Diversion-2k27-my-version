@@ -8,9 +8,8 @@ const TIERS: { name: string; className: string; boxes: number; logos?: string[] 
   { name: 'GOLD PARTNERS', className: 'gold', boxes: 3, logos: ['1399882-white.png'] }, // logos fill the first boxes
   { name: 'SILVER PARTNERS', className: 'silver', boxes: 4 },
 ]
-const COMMUNITY_BOXES = 16 // 4 x 4
 
-// They fill the first community boxes. on: the background the logo was drawn for ('full': the picture brings its own)
+// They run past in a ticker. on: the background the logo was drawn for ('full': the picture brings its own)
 const COMMUNITY: { name: string; file: string; on: 'dark' | 'light' | 'full' }[] = [
   { name: 'IgniteX', file: 'ignitex', on: 'dark' },
   { name: 'RCCTechZ', file: 'rcctechz', on: 'light' },
@@ -23,6 +22,8 @@ const COMMUNITY: { name: string; file: string; on: 'dark' | 'light' | 'full' }[]
   { name: 'NEX', file: 'nex', on: 'dark' },
   { name: 'Builder Base', file: 'builder-base', on: 'full' },
 ]
+
+const SECONDS_PER_LOGO = 4 // time the ticker takes to move on by one logo
 
 interface PartnersProps {
   id?: string
@@ -58,19 +59,24 @@ export default function Partners({ id = 'partners', fromNavy = false }: Partners
         <h2 className="about__title partners__community-title">COMMUNITY PARTNERS</h2>
         <h3 className="about__tagline">{'The communities\nbuilding with us.'}</h3>
 
-        <ul className="partners__grid partners__grid--community">
-          {COMMUNITY.map((partner) => (
-            <li key={partner.file} className={`partners__box partners__box--logo partners__box--${partner.on}`}>
-              <img src={`/partners/${partner.file}.webp`} alt={partner.name} loading="lazy" />
-            </li>
-          ))}
-          {Array.from({ length: Math.max(0, COMMUNITY_BOXES - COMMUNITY.length) }, (_, i) => (
-            <li key={i} className="partners__box">
-              <span className="partners__label">Community logo</span>
-            </li>
-          ))}
-        </ul>
+      </div>
 
+      {/* The list is there twice: when the first copy has moved out of view, the second one is exactly in its place */}
+      <div className="partners__ticker">
+        <div className="partners__ticker-track" style={{ animationDuration: `${COMMUNITY.length * SECONDS_PER_LOGO}s` }}>
+          {[false, true].map((copy) => (
+            <ul key={String(copy)} className="partners__ticker-list" aria-hidden={copy}>
+              {COMMUNITY.map((partner) => (
+                <li key={partner.file} className={`partners__box partners__box--logo partners__box--${partner.on}`}>
+                  <img src={`/partners/${partner.file}.webp`} alt={copy ? '' : partner.name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      <div className="about__hall">
         <button className="partners__apply" type="button">
           Apply as a Community Partner
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>

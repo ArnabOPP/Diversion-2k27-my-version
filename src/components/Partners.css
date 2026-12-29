@@ -1,4 +1,4 @@
-/* Partners: sponsorship tiers (1, 2, 3, 4 boxes) followed by a 4 x 4 grid of community partners */
+/* Partners: sponsorship tiers (1, 2, 3, 4 boxes) followed by a ticker of community partners */
 .partners__tiers {
   display: grid;
   gap: clamp(2rem, 4vw, 3rem);
@@ -125,12 +125,42 @@
   margin-top: 8rem;
 }
 
-.partners__grid--community {
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 3.5rem;
+.partners__ticker {
+  margin: 3.5rem calc(-1 * clamp(1.25rem, 5vw, 4rem)) 0; /* past the section's side padding, to the screen edges */
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
 
-/* Call to action under the community grid */
+.partners__ticker-track {
+  display: flex;
+  width: max-content;
+  animation: partners-ticker 40s linear infinite; /* the time is set in Partners.tsx */
+}
+
+.partners__ticker:hover .partners__ticker-track {
+  animation-play-state: paused;
+}
+
+.partners__ticker-list {
+  --gap: clamp(0.8rem, 1.6vw, 1.75rem);
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 var(--gap) 0 0; /* the gap to the next copy */
+  list-style: none;
+}
+
+.partners__ticker-list .partners__box {
+  flex: none;
+  width: max(170px, 16vw);
+}
+
+@keyframes partners-ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* Call to action under the ticker */
 .partners__apply {
   display: inline-flex;
   align-items: center;
@@ -154,9 +184,5 @@
 @media (max-width: 800px) {
   .partners__tier {
     width: 100%;
-  }
-
-  .partners__grid--community {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
