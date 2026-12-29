@@ -11,7 +11,6 @@ const ITEMS: { label: string; target: string | null }[] = [
   { label: 'Organizers', target: 'visit-3' },
   { label: 'Schedule', target: 'schedule' },
   { label: 'Partners', target: 'about-4' },
-  { label: 'Contact', target: 'contact' },
   { label: 'FAQ', target: 'faq' },
 ]
 

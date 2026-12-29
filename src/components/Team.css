@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&display=swap');
+
+/* Organizers: a strip of portraits that is dragged sideways, in the site's navy, purple and peach */
+.team {
+  --column: min(clamp(230px, 23.1vw, 480px), 40vh); /* a little over four across, but never too tall for the pinned panel */
+  --gap: clamp(4px, 0.42vw, 8px);
+  position: relative;
+  /* from the dark navy the prizes end in to the navy the schedule starts from, so neither join shows */
+  background:
+    linear-gradient(to bottom, #0d0e1d 0, #21264d 70vh) top / 100% 70vh no-repeat,
+    #21264d;
+}
+
+/* Taller than the screen by the distance the strip travels (--travel is set in Team.tsx): the panel stays pinned
+   while scrolling down moves the strip sideways, then the page carries on */
+.team__track {
+  height: calc(100vh + var(--travel, 0px));
+}
+
+.team__panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 3vh 0 5vh;
+  overflow: clip;
+}
+
+.team__heading {
+  margin: 0 0 5vh;
+  font: 400 min(clamp(2.4rem, 6vw, 6rem), 11vh) / 1 'Pricedown', 'Bowlby One', Impact, sans-serif;
+  text-align: center;
+  color: #fdd7b0;
+}
+
+.team__stage {
+  position: relative;
+  overflow: clip;
+  touch-action: pan-y; /* sideways swipes drag the strip; up and down scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+
+.team__stage.is-dragging,
+.team__stage.is-dragging .team__link {
+  cursor: grabbing;
+}
+
+/* keyboard focus ring, drawn on top of the columns */
+.team__stage:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 3px solid #fdd7b0;
+  pointer-events: none;
+}
+
+.team__strip {
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--gap);
+  list-style: none;
+  will-change: transform;
+}
+
+.team__column {
+  position: relative;
+  flex: none;
+  width: var(--column);
+  aspect-ratio: 445 / 750;
+  background: linear-gradient(to bottom, #2a3062, #444a83);
+  overflow: hidden;
+}
+
+/* The active column's sunset backdrop, faded in and out */
+.team__column::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #54315b 0%, #8d4f7d 45%, #e79ab4 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.team__column.is-active::before {
+  opacity: 1;
+}
+
+.team__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+}
+
+.team__label {
+  position: absolute;
+  top: 18.5%;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--column) * 0.03);
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  text-align: center;
+}
+
+/* Role and name fade in while rising into place, the name from a little further down; they leave the same way */
+.team__role,
+.team__name {
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.team__role {
+  color: #fdd7b0;
+  font-size: calc(var(--column) * 0.052);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transform: translateY(0.25em);
+}
+
+.team__name {
+  font-size: calc(var(--column) * 0.09);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  transform: translateY(0.4em);
+}
+
+.is-active .team__role,
+.is-active .team__name {
+  opacity: 1;
+  transform: none;
+}
+
+.team__portrait {
+  position: absolute;
+  left: 6%;
+  bottom: 0;
+  width: 88%;
+  height: 60%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: grayscale(1);
+  pointer-events: none;
+  transition: filter 0.5s ease;
+}
+
+/* Photos are sized by height, so heads match; wide shoulders may use the whole column */
+.team__portrait--photo {
+  left: 0;
+  width: 100%;
+}
+
+/* Colour comes in on the hovered column (or the one picked by swiping or by keyboard) */
+.has-cursor .is-active .team__portrait,
+.team__stage:focus-visible .is-active .team__portrait,
+.team__link:focus-visible .team__portrait {
+  filter: grayscale(0);
+}
+
+@media (hover: none) {
+  .is-active .team__portrait {
+    filter: grayscale(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .team {
+    --column: min(76vw, 42vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team__role,
+  .team__name,
+  .team__portrait {
+    transition-duration: 0.01s;
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './About.css' // shares the section background and the heading styles
+import './Visit.css' // the header lock-up and blurb
 import './Prizes.css'
 
 const RUPEE = '₹'

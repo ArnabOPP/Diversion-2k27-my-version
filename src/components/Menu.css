@@ -151,7 +151,7 @@
 
 /* ---------- Laptop: small see-through list under the menu button ---------- */
 .quick-menu {
-  position: fixed;
+  position: absolute; /* scrolls away with the button */
   z-index: 49; /* just under the menu button */
   top: var(--bar-top);
   right: 3.6%;

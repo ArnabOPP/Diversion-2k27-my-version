@@ -112,79 +112,26 @@ const TBA_LEAD = '-2vw' // gap between the intro text and the word
 const SMOOTHING = 0.12 // 0-1: how quickly the gallery catches up with the scroll position
 const SPEED = 1.5 // sideways pixels moved per pixel of vertical scroll (1 = same speed; higher = shorter scroll)
 
-// Contact variant: four cards instead of photos (details are placeholders until the real ones are known)
-const CONTACTS = [
-  { kind: 'call', title: 'Call us', detail: '+91 00000 00000', action: 'Call now' },
-  { kind: 'mail', title: 'Mail us', detail: 'team@example.com', action: 'Send a mail' },
-  { kind: 'discord', title: 'Discord', detail: 'discord.gg/tTvDwrhDdG', action: 'Join the server', href: 'https://discord.com/invite/tTvDwrhDdG' },
-]
-const CONTACT_W = 52 // card size in vh
-const CONTACT_H = 64
-const CONTACT_GAP = 8
-const CONTACT_START = -20 // the first card starts left of the gallery origin so a sliver shows at the right edge
-const CONTACT_END_PAD = 10 // space (vh) left to the right of the last card at the end of the scroll
-const CONTACT_GALLERY_VH =
-  CONTACT_START + CONTACTS.length * CONTACT_W + (CONTACTS.length - 1) * CONTACT_GAP + CONTACT_END_PAD
-
-// Text around the gallery for each use of this section
+// Text around the gallery
 const COPY = {
-  schedule: {
-    script: 'Schedule',
-    title: ['THE FULL', 'SCHEDULE'],
-    subtitle: 'TWO DAYS, ONE CAMPUS, ENDLESS IDEAS.',
-    body: 'The full schedule for Diversion 2K27, from the opening ceremony and hacking hours to mentor rounds, demos and the closing ceremony, will be announced soon. Stay tuned.',
-    brand: ['VISIT', 'DIVERSION'],
-    photo: { file: 'Untitled design (45).png', alt: 'Metcalfe Hall in Kolkata' },
-    backTo: 'visit-3', // the organizers card, which comes just before the schedule
-  },
-  contact: {
-    script: 'Say Hello',
-    title: ['GET IN', 'TOUCH'],
-    subtitle: 'WE WOULD LOVE TO HEAR FROM YOU.',
-    body: 'Questions, ideas or want to partner with us? Reach out through any of the channels that follow and the team will get back to you.',
-    brand: ['CONTACT', 'DIVERSION'],
-    photo: { file: 'c247c6c7a3efe66c120e71b882d64d370317c7ba-1920x1080.jpg', alt: 'Say hello' },
-    backTo: 'about-4', // the partners section, which comes just before the contact section
-  },
-}
-
-// The logos in the middle of the contact cards, in their own colours (a phone, Gmail and Discord)
-const LOGOS: Record<string, { color: string; path: string }> = {
-  call: {
-    color: '#34c759',
-    path: 'M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z',
-  },
-  mail: {
-    color: '#ea4335',
-    path: 'M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z',
-  },
-  discord: {
-    color: '#5865f2',
-    path: 'M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z',
-  },
-}
-
-function ContactIcon({ kind }: { kind: string }) {
-  const logo = LOGOS[kind]
-  return (
-    <svg viewBox="0 0 24 24" width="100%" height="100%" fill={logo.color} aria-hidden>
-      <path d={logo.path} />
-    </svg>
-  )
+  script: 'Schedule',
+  title: ['THE FULL', 'SCHEDULE'],
+  subtitle: 'TWO DAYS, ONE CAMPUS, ENDLESS IDEAS.',
+  body: 'The full schedule for Diversion 2K27, from the opening ceremony and hacking hours to mentor rounds, demos and the closing ceremony, will be announced soon. Stay tuned.',
+  brand: ['VISIT', 'DIVERSION'],
+  photo: { file: 'Untitled design (45).png', alt: 'Metcalfe Hall in Kolkata' },
+  backTo: 'visit-3', // the organizers card, which comes just before the schedule
 }
 
 interface ScheduleProps {
   id?: string
-  variant?: 'schedule' | 'contact'
 }
 
-export default function Schedule({ id = 'schedule', variant = 'schedule' }: ScheduleProps) {
-  const contact = variant === 'contact'
-  const copy = COPY[variant]
-  const galleryVh = contact ? CONTACT_GALLERY_VH : GALLERY_VH
-  const tba = !contact && HIDE_SCHEDULE_CARDS
+export default function Schedule({ id = 'schedule' }: ScheduleProps) {
+  const copy = COPY
+  const tba = HIDE_SCHEDULE_CARDS
   // length of the gallery: normally set by its cards; with "TBA" it is just the word's box, sized so it ends up centred
-  const galleryLen = tba ? `(${TBA_LEN}vw)` : `(${galleryVh} * var(--u))`
+  const galleryLen = tba ? `(${TBA_LEN}vw)` : `(${GALLERY_VH} * var(--u))`
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
@@ -195,7 +142,7 @@ export default function Schedule({ id = 'schedule', variant = 'schedule' }: Sche
     const track = trackRef.current
     if (!section || !track) return
 
-    const movers = track.querySelectorAll<HTMLElement>('.schedule__intro, .schedule__photo, .schedule__contact, .schedule__tba')
+    const movers = track.querySelectorAll<HTMLElement>('.schedule__intro, .schedule__photo, .schedule__tba')
     let current: number | null = null
     let frame = 0
 
@@ -220,7 +167,7 @@ export default function Schedule({ id = 'schedule', variant = 'schedule' }: Sche
     <section
       ref={sectionRef}
       id={id}
-      className={`schedule${contact ? ' schedule--contact' : ''}`}
+      className="schedule"
       style={{ ...(tba ? ({ '--lead': TBA_LEAD } as CSSProperties) : {}), height: `calc(100vh + (var(--lead) + ${galleryLen}) / ${SPEED})` }}
     >
       <div className="schedule__stage">
@@ -255,70 +202,36 @@ export default function Schedule({ id = 'schedule', variant = 'schedule' }: Sche
 
           <div className="schedule__gallery">
             {tba && <span className="schedule__tba">TBA</span>}
-            {contact
-              ? CONTACTS.map((c, i) => (
-                  <div
-                    key={c.kind}
-                    className="schedule__contact"
-                    style={
-                      {
-                        '--tint': LOGOS[c.kind].color,
-                        '--x': CONTACT_START + i * (CONTACT_W + CONTACT_GAP),
-                        '--y': 18,
-                        '--w': CONTACT_W,
-                        '--h': CONTACT_H,
-                      } as CSSProperties
-                    }
-                  >
-                    <span className="schedule__num" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div className="schedule__contact-icon">
-                      <ContactIcon kind={c.kind} />
-                    </div>
-                    <h4>{c.title}</h4>
-                    <div className="schedule__contact-row">
-                      {c.href ? (
-                        <a className="schedule__contact-link" href={c.href} target="_blank" rel="noopener noreferrer">
-                          {c.action}
-                        </a>
-                      ) : (
-                        <button type="button">{c.action}</button>
-                      )}
-                      <p>{c.detail}</p>
-                    </div>
+            {(tba ? [] : PHOTOS).map((p) => (
+              <div
+                key={p.file}
+                className="schedule__photo"
+                style={{ '--x': p.x, '--y': p.y, '--w': p.w, '--h': p.h } as CSSProperties}
+                onClick={() => setLightbox({ src: asset(p.file), alt: p.alt })}
+              >
+                <img src={asset(p.file)} alt={p.alt} />
+                <span className="schedule__num" aria-hidden="true">
+                  {String(p.num).padStart(2, '0')}
+                </span>
+                {p.caption && (
+                  <div className="schedule__caption" style={{ '--cap': p.caption.scale ?? 1 } as CSSProperties}>
+                    <strong>{p.caption.title}</strong>
+                    <span>{p.caption.sub}</span>
                   </div>
-                ))
-              : (tba ? [] : PHOTOS).map((p) => (
-                  <div
-                    key={p.file}
-                    className="schedule__photo"
-                    style={{ '--x': p.x, '--y': p.y, '--w': p.w, '--h': p.h } as CSSProperties}
-                    onClick={() => setLightbox({ src: asset(p.file), alt: p.alt })}
-                  >
-                    <img src={asset(p.file)} alt={p.alt} />
-                    <span className="schedule__num" aria-hidden="true">
-                      {String(p.num).padStart(2, '0')}
-                    </span>
-                    {p.caption && (
-                      <div className="schedule__caption" style={{ '--cap': p.caption.scale ?? 1 } as CSSProperties}>
-                        <strong>{p.caption.title}</strong>
-                        <span>{p.caption.sub}</span>
-                      </div>
-                    )}
-                    <button className="schedule__open" type="button" aria-label={`Open photo: ${p.alt}`}>
-                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-                        <path
-                          d="M10.5 2H16v5.5M7.5 16H2v-5.5M16 2l-5.5 5.5M2 16l5.5-5.5"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                ))}
+                )}
+                <button className="schedule__open" type="button" aria-label={`Open photo: ${p.alt}`}>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
+                    <path
+                      d="M10.5 2H16v5.5M7.5 16H2v-5.5M16 2l-5.5 5.5M2 16l5.5-5.5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </div>

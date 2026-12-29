@@ -7,7 +7,7 @@ import Hero from '@/components/Hero'
 import Partners from '@/components/Partners'
 import Prizes from '@/components/Prizes'
 import Schedule from '@/components/Schedule'
-import Visit from '@/components/Visit'
+import Team from '@/components/Team'
 import HeroStory from '@/components/HeroStory'
 import Start from '@/components/Start'
 
@@ -66,16 +66,14 @@ export default function App() {
         {/* 5 Prizes */}
         <Prizes />
         {/* 6 Organizers */}
-        <Visit id="visit-3" content="team" />
+        <Team id="visit-3" />
         {/* 7 Schedule */}
         <Schedule />
         {/* 8 Community partners */}
         <Partners id="about-4" fromPurple />
-        {/* 9 Contact */}
-        <Schedule id="contact" variant="contact" />
-        {/* 10 FAQ */}
+        {/* 9 FAQ */}
         <Faq id="faq" />
-        {/* 11 Footer */}
+        {/* 10 Footer */}
         <section className="about about--last closing">
           <Footer />
         </section>

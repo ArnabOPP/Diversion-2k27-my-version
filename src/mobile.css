@@ -109,15 +109,11 @@
 }
 
 @media (max-width: 800px) {
-  /* ---------- Schedule / contact: horizontal gallery ---------- */
+  /* ---------- Schedule: horizontal gallery ---------- */
   /* the gallery layout is measured in "units" (1vh on desktop); phones are tall and narrow, so use a smaller unit */
   .schedule {
     --u: 0.55vh;
     --lead: 40vw; /* more room, so the first photos do not sit on top of the intro text */
-  }
-
-  .schedule--contact {
-    --u: 0.7vh;
   }
 
   /* intro screen: card on top, text underneath (instead of side by side) */

@@ -4,7 +4,7 @@
   --bar-height: 4.65vw;
 }
 
-/* The logos sit at the top of the page and scroll away with it; only the menu button stays on screen.
+/* The logos and the menu button sit at the top of the page and scroll away with it.
    Their `top` is in vh because a percentage would be of the whole page's height. */
 .site-header__logo {
   position: absolute;
@@ -25,7 +25,7 @@
 }
 
 .site-header__menu {
-  position: fixed;
+  position: absolute;
   right: 3.6%;
   top: var(--bar-top);
   height: var(--bar-height);
