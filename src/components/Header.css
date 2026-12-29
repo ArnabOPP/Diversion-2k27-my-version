@@ -1,3 +1,9 @@
+/* One shared bar: the logos, links and menu button are all centred on the same line */
+:root {
+  --bar-top: 6vh;
+  --bar-height: 4.65vw;
+}
+
 /* The logos sit at the top of the page and scroll away with it; only the menu button stays on screen.
    Their `top` is in vh because a percentage would be of the whole page's height. */
 .site-header__logo {
@@ -11,19 +17,23 @@
 
 .site-header__logo {
   left: 4.7%;
-  top: 6vh;
+  top: calc(var(--bar-top) + var(--bar-height) / 2);
   width: 13.8%;
   height: auto;
+  margin-top: 0.19vw; /* the drawing sits slightly high inside its image file */
+  transform: translateY(-50%);
 }
 
 .site-header__menu {
   position: fixed;
   right: 3.6%;
-  top: 4.2%;
+  top: var(--bar-top);
+  height: var(--bar-height);
   width: 3.1vw;
   min-width: 28px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.7vw;
   padding: 0;
   border: 0;
@@ -43,8 +53,8 @@
   position: absolute;
   z-index: 50;
   left: calc(4.7% + 13.8vw + 2vw);
-  top: 6vh;
-  height: 4.65vw; /* same height as the Diversion logo */
+  top: var(--bar-top);
+  height: var(--bar-height);
   display: flex;
   align-items: center;
   gap: 1.4vw;
@@ -64,14 +74,16 @@
   position: absolute;
   z-index: 48;
   right: max(14.5vw, calc(3.6vw + 150px));
-  top: 6vh;
-  height: 4.65vw;
+  top: var(--bar-top);
+  height: var(--bar-height);
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2.2vw, 2.6rem);
 }
 
 .site-header__links a {
+  position: relative;
+  top: -0.06em; /* Pricedown's letters sit low in their line */
   padding: 0.4rem 0;
   font: 400 clamp(1rem, 1.6vw, 1.9rem) / 1.2 'Pricedown', 'Bowlby One', Impact, sans-serif;
   letter-spacing: 0.02em;
