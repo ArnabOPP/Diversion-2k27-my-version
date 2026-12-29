@@ -28,7 +28,7 @@
    the big letters so the city stands right on top of them. The mask fades it in over the section above. */
 .footer::before {
   --sky-w: 100vw;
-  --letters: 19.2vw;
+  --letters: calc((100vw - 2 * var(--edge)) * 469 / 2162); /* height of the lettering */
   content: '';
   position: absolute;
   inset: 0;
@@ -143,14 +143,13 @@
   flex: none;
   display: block;
   width: 100%;
-  height: 19.2vw;
+  aspect-ratio: 2162 / 469;
   margin-top: auto;
   overflow: hidden;
-  fill: #fff;
 }
 
-.footer__wordmark path {
-  transform: translateY(660px); /* viewBox units: just over one letter height */
+.footer__letter {
+  transform: translateY(485px); /* viewBox units: just over one letter height */
 }
 
 /* ---------- Played by the scroll (transitions live here, so the reset off screen is instant) ---------- */
@@ -165,7 +164,7 @@
 }
 
 .footer.is-intro .footer__line,
-.footer.is-wordmark .footer__wordmark path {
+.footer.is-wordmark .footer__letter {
   transform: none;
   transition: transform var(--rise) var(--delay);
 }
@@ -178,7 +177,6 @@
 
   .footer::before {
     --sky-w: 200vw; /* cropped at the sides, so the city stays a good size on a phone */
-    --letters: 25vw;
   }
 
   .footer__row {
@@ -197,14 +195,13 @@
   }
 
   .footer__wordmark {
-    height: 25vw;
     margin-top: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .footer .footer__line,
-  .footer .footer__wordmark path {
+  .footer .footer__letter {
     transform: none;
     transition: none;
   }
