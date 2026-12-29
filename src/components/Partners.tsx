@@ -10,6 +10,16 @@ const TIERS: { name: string; className: string; boxes: number; logos?: string[] 
 ]
 const COMMUNITY_BOXES = 16 // 4 x 4
 
+// They fill the first community boxes. on: the background the logo was drawn for
+const COMMUNITY: { name: string; file: string; on: 'dark' | 'light' }[] = [
+  { name: 'IgniteX', file: 'ignitex', on: 'dark' },
+  { name: 'RCCTechZ', file: 'rcctechz', on: 'light' },
+  { name: 'Debuggers United', file: 'debuggers-united', on: 'dark' },
+  { name: 'Titanium Robotics', file: 'titanium-robotics', on: 'light' },
+  { name: 'Google Developer Student Clubs, RCC Institute of Information Technology', file: 'gdsc-rcciit', on: 'light' },
+  { name: 'The Code Bird', file: 'the-code-bird', on: 'dark' },
+]
+
 interface PartnersProps {
   id?: string
   fromNavy?: boolean // it follows the navy team section: fade from its colour
@@ -45,7 +55,12 @@ export default function Partners({ id = 'partners', fromNavy = false }: Partners
         <h3 className="about__tagline">{'The communities\nbuilding with us.'}</h3>
 
         <ul className="partners__grid partners__grid--community">
-          {Array.from({ length: COMMUNITY_BOXES }, (_, i) => (
+          {COMMUNITY.map((partner) => (
+            <li key={partner.file} className={`partners__box partners__box--logo partners__box--${partner.on}`}>
+              <img src={`/partners/${partner.file}.webp`} alt={partner.name} loading="lazy" />
+            </li>
+          ))}
+          {Array.from({ length: Math.max(0, COMMUNITY_BOXES - COMMUNITY.length) }, (_, i) => (
             <li key={i} className="partners__box">
               <span className="partners__label">Community logo</span>
             </li>

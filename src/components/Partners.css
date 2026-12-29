@@ -96,6 +96,17 @@
   object-fit: contain;
 }
 
+/* community logos keep the background they were drawn for */
+.partners__box--dark,
+.partners__box--dark:hover {
+  background: #000;
+}
+
+.partners__box--light,
+.partners__box--light:hover {
+  background: #fff;
+}
+
 .partners__label {
   font: 500 clamp(0.75rem, 1.1vw, 0.95rem) 'DM Sans', system-ui, sans-serif;
   color: rgb(241 241 245 / 0.55);
