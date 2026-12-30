@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
+import { picture, pictureFor } from '@/images'
 import './Footer.css'
 
 const DISCORD_URL = 'https://discord.com/invite/tTvDwrhDdG'
@@ -69,10 +70,10 @@ export default function Footer() {
   return (
     <footer ref={footerRef} className="footer">
       <div className="footer__logos">
-        <img className="footer__logo" src="/diversion%20logo.png" alt="Diversion 2K27" />
-        <img src="/iem-logo.png" alt="IEM" />
-        <img src="/uem-logo.png" alt="UEM" />
-        <img src="/acm-logo.png" alt="ACM" />
+        <img className="footer__logo" {...picture('/diversion logo.png', '12vw')} alt="Diversion 2K27" />
+        <img {...picture('/iem-logo.png', '8vw')} alt="IEM" />
+        <img {...picture('/uem-logo.png', '8vw')} alt="UEM" />
+        <img {...picture('/acm-logo.png', '8vw')} alt="ACM" />
       </div>
 
       <h2 className="footer__headline" aria-label={HEADLINE.join(' ')}>
@@ -112,7 +113,7 @@ export default function Footer() {
           return (
             <g key={x} className="footer__letter" style={delay(seconds)}>
               <svg x={x} width={width} height={WORDMARK.height} viewBox={`${x} 0 ${width} ${WORDMARK.height}`}>
-                <image href={WORDMARK.src} width={WORDMARK.width} height={WORDMARK.height} />
+                <image href={pictureFor(WORDMARK.src, window.innerWidth * window.devicePixelRatio)} width={WORDMARK.width} height={WORDMARK.height} />
               </svg>
             </g>
           )

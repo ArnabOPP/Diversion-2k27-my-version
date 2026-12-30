@@ -4,6 +4,39 @@
   --bar-height: 4.65vw;
 }
 
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100vh + var(--opening) * 100vh); /* the opening: see Hero.css */
+  pointer-events: none;
+}
+
+.site-header__bar {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  height: 100vh;
+}
+
+.site-header__bar > * {
+  pointer-events: auto;
+}
+
+/* It appears when the opening has arrived at the full hero (heroOpening.ts sets the class), or for keyboard users */
+.site-header__bar {
+  transition: opacity 0.5s ease;
+}
+
+.is-opening .site-header__bar:not(:focus-within) {
+  opacity: 0;
+}
+
+.is-opening .site-header__bar:not(:focus-within) > * {
+  pointer-events: none;
+}
+
 /* The logos and the menu button sit at the top of the page and scroll away with it.
    Their `top` is in vh because a percentage would be of the whole page's height. */
 .site-header__logo {

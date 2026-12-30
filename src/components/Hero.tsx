@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { picture } from '@/images'
 import './Hero.css'
 
 // Devfolio hackathon slug (the part before .devfolio.co in the hackathon's page address)
@@ -38,7 +39,20 @@ export default function Hero() {
           <span className="hero__line hero__line--diversion">DIVERSION</span>
         </h1>
 
-        <img className="hero__chars" src={asset('boygirl.png')} alt="" />
+        <img className="hero__chars" {...picture('/boygirl.png', '(max-width: 800px) 100vw, 82vh')} alt="" />
+        {/* the same two, apart, for the opening (heroOpening.ts) */}
+        {['boy', 'girl'].map((who) => (
+          <div key={who} className={`hero__actor hero__actor--${who}`} aria-hidden="true">
+            <i />
+            <img src={`/hero-${who}.webp`} srcSet={`/hero-${who}-small.webp 1601w, /hero-${who}.webp 3840w`} sizes="(max-width: 800px) 400px, 1700px" alt="" />
+          </div>
+        ))}
+        <p className="hero__scroll" aria-hidden="true">
+          Scroll
+          <svg width="22" height="13" viewBox="0 0 22 13" fill="none">
+            <path d="M2 2l9 9 9-9" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </p>
 
         <p className="hero__coming">
           <span className="hero__coming-top">DATES</span>

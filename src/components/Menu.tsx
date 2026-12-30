@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { picture } from '@/images'
 import './Menu.css'
 
 // Each option scrolls to a real section of the page (`target` is its element id; Home has none and goes to the top)
@@ -68,7 +69,7 @@ export default function Menu({ open, onClose }: Props) {
     <div className={`menu${open ? ' menu--open' : ''}`} aria-hidden={!open}>
       <div className="menu__backdrop" />
       <div className="menu__stage" onClick={onClose}>
-        <img className="menu__logo" src="/diversion%206%20logo.png" alt="Diversion 2K27" />
+        <img className="menu__logo" {...picture('/diversion 6 logo.png', '420px')} alt="Diversion 2K27" />
         <div className="menu__foot">
           <p>
             VENUE
@@ -80,7 +81,7 @@ export default function Menu({ open, onClose }: Props) {
 
       <nav className="menu__panel" aria-label="Main menu">
         <div className="menu__head">
-          <img src="/diversion%20logo.png" alt="" />
+          <img {...picture('/diversion logo.png', '110px')} alt="" />
           <span className="menu__sep" />
           <span className="menu__title">
             DATES

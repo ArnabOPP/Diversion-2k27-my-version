@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { picture } from '@/images'
 import './HallOfFame.css'
 
 const TITLE = 'HALL OF FAME'
@@ -149,7 +150,7 @@ export default function HallOfFame({ id = 'hall-of-fame' }: { id?: string }) {
           {MISSIONS.map((m) => (
             <img
               key={m.photo}
-              src={m.photo}
+              {...picture(m.photo, '(max-width: 800px) 480px, max(100vw, 150vh)')}
               alt=""
               style={{ objectPosition: m.focus }}
             />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { picture } from '@/images'
 import './PartnerTower.css'
 
 export interface Tier {
@@ -144,7 +145,7 @@ export default function PartnerTower({ tiers, title, tagline }: { tiers: Tier[];
                           <i className="tower__wall tower__wall--floor" />
                           <i className="tower__wall tower__wall--ceiling" />
                           <div className="tower__wall tower__wall--back">
-                            {logo ? <img className="tower__logo" src={`/${logo.file}`} alt={logo.name} /> : <Draped />}
+                            {logo ? <img className="tower__logo" {...picture(`/${logo.file}`, '250px')} alt={logo.name} /> : <Draped />}
                           </div>
                           <div className="tower__opening">
                             <div className="tower__shutter">

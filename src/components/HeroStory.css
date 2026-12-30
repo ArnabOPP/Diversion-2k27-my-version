@@ -1,9 +1,9 @@
-/* Tall section: hero and storyboard stay pinned while scrolling through it.
-   Height = 1 viewport (pinned) + 0.8 (cross-fade) + 3 x 0.4 (pictures at rest) + 2 (changes between them)
+/* Tall section: the opening of the hero (its length is in Hero.css), then hero and storyboard stay pinned while scrolling through it.
+   Height without the opening = 1 viewport (pinned) + 0.8 (cross-fade) + 3 x 0.5 (pictures at rest) + 2 (changes between them)
    + 1 (About slides over). The distances are set in HeroStory.tsx */
 .hero-story {
   position: relative;
-  height: 600vh;
+  height: calc(630vh + var(--opening) * 100vh);
   background: #000;
 }
 
@@ -34,11 +34,21 @@
   font-family: 'DM Sans', system-ui, sans-serif;
 }
 
-/* The picture: pinned in the middle, drawn by HeroStory.tsx */
-.hero-story__picture {
+/* The 3D scene, drawn by storyScene.ts */
+.hero-story__scene {
+  position: absolute;
+  z-index: 1; /* on phones the words have to pass behind the picture */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The picture's place in it, in the middle */
+.hero-story__flat {
+  visibility: hidden;
   --size: min(78vh, 40vw);
   position: absolute;
-  z-index: 1; /* on phones the words have to pass behind it */
+  z-index: 1;
   left: 50%;
   top: 50%;
   width: var(--size);
@@ -53,7 +63,8 @@
   bottom: calc(var(--ground) - 1px);
   width: 100%;
   height: auto;
-  clip-path: inset(0 0 100% 0); /* until the script has positioned it */
+  visibility: hidden; /* until the script stands it up */
+  transform-origin: 50% 100%;
   will-change: transform; /* its own layer, drawn once */
 }
 
@@ -70,8 +81,10 @@
   top: 9vh;
   font-family: 'Pricedown', 'Bowlby One', Impact, sans-serif;
   opacity: var(--title, 1);
-  text-shadow: 0 0 0.4em rgb(16 5 25 / 0.55); /* keeps it readable while it crosses the sunset */
-  transform: translateY(var(--travel, 0));
+  /* thick letters, and a dark glow that keeps them readable while they cross the sunset */
+  text-shadow: 0.012em 0.014em 0 #8d78dc, 0.024em 0.028em 0 #7a64cc, 0.036em 0.042em 0 #6752b8, 0.048em 0.056em 0 #5341a0, 0 0 0.4em rgb(16 5 25 / 0.55);
+  transform: translate(var(--across, 0), var(--travel, 0)) perspective(90vh) rotateX(var(--lean, 0deg)) rotateY(var(--swing, 0deg));
+  transform-origin: 0 50%;
   will-change: transform;
 }
 
@@ -100,6 +113,8 @@
   font-size: clamp(1.15rem, 2vw, 2.1rem);
   font-weight: 500;
   line-height: 1.35;
+  transform: translateX(var(--across, 0)) perspective(90vh) rotateY(calc(var(--lean, 0deg) * -0.8 + var(--swing, 0deg)));
+  transform-origin: 100% 50%;
 }
 
 /* The edge between two steps */
@@ -113,6 +128,14 @@
   opacity: 0;
 }
 
+/* between two steps it stands up and moves sideways */
+.hero-story__line--upright {
+  right: auto;
+  bottom: 0;
+  width: 1px;
+  height: auto;
+}
+
 .hero-story__sr {
   position: absolute;
   width: 1px;
@@ -124,7 +147,7 @@
 }
 
 @media (max-width: 800px) {
-  .hero-story__picture {
+  .hero-story__flat {
     --size: min(86vw, 38vh);
     top: 46%;
   }
@@ -148,9 +171,16 @@
   }
 }
 
+/* The words are clear of the picture here, so they go in front: no light may drift across the letters */
+@media (min-width: 801px) {
+  .hero-story__panel {
+    z-index: 2;
+  }
+}
+
 /* Short phones: a little more room under the three-line heading */
 @media (max-width: 800px) and (max-height: 700px) {
-  .hero-story__picture {
+  .hero-story__flat {
     --size: min(86vw, 35vh);
     top: 48%;
   }

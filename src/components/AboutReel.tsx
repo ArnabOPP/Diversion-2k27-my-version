@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Lightbox } from './About'
 import { createReel, TRAIL } from './reelRenderer'
+import { picture, pictureFor } from '@/images'
 import './AboutReel.css'
 
 const PHOTOS = [
@@ -42,7 +43,7 @@ export default function AboutReel({ id = 'about' }: { id?: string }) {
     const track = trackRef.current!
     const stage = stageRef.current!
     const canvas = canvasRef.current!
-    const reel = createReel(canvas, PHOTOS)
+    const reel = createReel(canvas, PHOTOS.map((photo) => ({ ...photo, file: pictureFor(photo.file, 0) })))
     if (!reel) return setFlat(true)
 
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -237,7 +238,7 @@ export default function AboutReel({ id = 'about' }: { id?: string }) {
           <ul className="reel__photos">
             {PHOTOS.map((photo) => (
               <li key={photo.name}>
-                <img src={photo.file} alt={photo.alt} loading="lazy" />
+                <img {...picture(photo.file, '(max-width: 800px) 74vw, 31vw')} alt={photo.alt} loading="lazy" />
               </li>
             ))}
           </ul>

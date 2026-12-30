@@ -1,3 +1,4 @@
+import { picture } from '@/images'
 import './About.css' // shares the section background, the slide-over and the heading styles
 import './Partners.css'
 import PartnerTower, { type Tier } from './PartnerTower'
@@ -50,7 +51,7 @@ export default function Partners({ id = 'partners', fromNavy = false }: Partners
             <ul key={String(copy)} className="partners__ticker-list" aria-hidden={copy}>
               {COMMUNITY.map((partner) => (
                 <li key={partner.file} className={`partners__box partners__box--logo partners__box--${partner.on}`}>
-                  <img src={`/partners/${partner.file}.webp`} alt={copy ? '' : partner.name} loading="lazy" />
+                  <img {...picture(`/partners/${partner.file}.webp`, '230px')} alt={copy ? '' : partner.name} loading="lazy" />
                 </li>
               ))}
             </ul>

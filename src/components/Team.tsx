@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import TeamPortrait, { type Look } from './TeamPortrait'
+import { picture } from '@/images'
 import './Team.css'
 
 interface Member {
@@ -271,7 +272,7 @@ export default function Team({ id = 'team' }: { id?: string }) {
                       <span className="team__name">{member.name}</span>
                     </span>
                     {member.photo ? (
-                      <img className="team__portrait team__portrait--photo" src={encodeURI(`/${member.photo}`)} alt="" draggable={false} />
+                      <img className="team__portrait team__portrait--photo" {...picture(`/${member.photo}`, '(max-width: 800px) 76vw, 26vw')} alt="" draggable={false} />
                     ) : (
                       <TeamPortrait look={member.look} />
                     )}

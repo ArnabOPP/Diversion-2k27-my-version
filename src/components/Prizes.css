@@ -342,6 +342,7 @@
   width: 100%;
   height: 100%;
   transform: translateY(calc((1 - var(--rise)) * 101%));
+  will-change: transform; /* its own layer: the 4K picture is drawn once, not again while the camera moves */
 }
 
 /* The words swing in like a door, in front of everybody */
@@ -503,5 +504,18 @@
 @media (prefers-reduced-motion: reduce) {
   .prizes {
     height: auto;
+  }
+}
+
+/* The 4K paintings, for screens that can show them */
+@media (min-width: 801px) and (min-resolution: 1.5dppx), (min-width: 1900px) {
+  .prizes__board {
+    --art: url('/4k/prizes/first.webp');
+  }
+  .prizes__board--second {
+    --art: url('/4k/prizes/second.webp');
+  }
+  .prizes__board--third {
+    --art: url('/4k/prizes/third.webp');
   }
 }

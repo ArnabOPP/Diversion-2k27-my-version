@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { picture } from '@/images'
 import './Prizes.css'
 
 const RUPEE = '₹'
@@ -150,7 +151,7 @@ function Billboard({ prize: p }: { prize: (typeof PRIZES)[number] }) {
 
       {p.crew.map((m, i) => (
         <div key={m.src} className="prizes__mascot" style={vars({ left: m.left, width: m.width, ratio: m.ratio, depth: m.depth, i })}>
-          <img src={m.src} alt="" />
+          <img {...picture(m.src, `${Math.round((m.width / 100) * p.w * 1.25)}vw`)} alt="" />
         </div>
       ))}
       <div className="prizes__words">

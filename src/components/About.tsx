@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { picture } from '@/images'
 import './About.css'
 
 const asset = (name: string) => encodeURI(`/${name}`)
@@ -172,7 +173,7 @@ export function Lightbox({ src, alt, onClose }: LightboxProps) {
 
   return createPortal(
     <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}>
-      <img className="lightbox__img" src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
+      <img className="lightbox__img" {...picture(src, '95vw')} alt={alt} onClick={(e) => e.stopPropagation()} />
       <button className="lightbox__close" type="button" aria-label="Close photo" onClick={onClose}>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
           <path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
