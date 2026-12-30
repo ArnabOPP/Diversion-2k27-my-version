@@ -39,6 +39,14 @@ export default function Hero() {
         <img className="hero__bg" src={asset('hero bg.png')} alt="" />
       </picture>
 
+      {/* the boats, birds and river of the picture, alive before the opening starts (heroLife.ts) */}
+      <canvas className="hero__life" aria-hidden="true" />
+
+      {/* the airliner before the opening starts (heroPlane.ts) */}
+      <div className="hero__sky" aria-hidden="true">
+        <canvas className="hero__plane" />
+      </div>
+
       <div className="hero__content">
         <h1 className="hero__text" aria-label="Kolkata. Get ready for Diversion">
           <span className="hero__line hero__line--kolkata">KOLKATA</span>

@@ -5,6 +5,8 @@
 // and Hero.css make on their own, and only then the header and the
 // Devfolio button appear.
 
+import { createLife } from './heroLife'
+
 type Key = [at: number, ...values: number[]]
 
 // Where the faces are in the picture of the two (hero-girl.webp and hero-boy.webp have the same frame)
@@ -15,6 +17,12 @@ const LINE_TIME = 0.1
 const MIDDLE_SIZE = [1.55, 1.2, 1.65] // of the lines while they are in the middle of the screen
 const PHONE_SIZE = 1.18 // the same on phones, where the headline stays one block
 const SETTLE = [0.81, 0.98] // from the headline in the middle to the finished hero
+
+// The camera on the first screen, see `city` below. An upright phone steps back, so the sun, the boat and the bridge fit
+// side by side. One held sideways looks lower, so the river is not cut off
+const FIRST = { laptop: [0, 0.05, 1.6, 0, 50], phone: [0, 0, 1.15, 0, 31], sideways: [0, 0.06, 1.3, 0, 50] } as const
+
+const PLANE_GONE = 0.09 // the airliner has flown off by now, as she comes in
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
@@ -51,7 +59,33 @@ export function createOpening(hero: HTMLElement) {
   const lines = [find('line--kolkata'), find('line--ready'), find('line--diversion')]
   const corners = [...hero.querySelectorAll<HTMLElement>('.hero__coming')]
   const [city, hint] = [find('bg'), find('scroll')]
+  // The boats, birds and river of the picture, alive until the opening starts
+  const life = createLife(find('life') as HTMLCanvasElement)
+  // The airliner of the first screen. Its 3D code is fetched on its own, so the page does not wait for it
+  const sky = find('plane') as HTMLCanvasElement
+  let plane: { fly: (on: boolean) => void; close: () => void } | null = null
+  let flying = false
+  let closed = false
+  let asked = false
+  const callPlane = () => {
+    if (asked) return
+    asked = true
+    Promise.all([import('./heroPlane'), document.fonts.load('40px Pricedown')])
+      .then(([{ createPlane }]) => {
+        if (closed) return
+        plane = createPlane(sky)
+        plane.fly(flying)
+      })
+      .catch(() => {}) // no WebGL, or no connection: the sky stays empty
+  }
+  const fly = (on: boolean) => {
+    flying = on
+    if (on) callPlane()
+    plane?.fly(on)
+    sky.style.visibility = on ? 'visible' : 'hidden'
+  }
   const phone = window.matchMedia('(max-width: 800px)')
+  const sideways = window.matchMedia('(min-width: 801px) and (max-height: 500px)')
   let sized = ''
   let open = false
   const page = document.documentElement
@@ -63,6 +97,8 @@ export function createOpening(hero: HTMLElement) {
       if (!open) return
       open = false
       root.classList.remove('is-opening')
+      fly(false)
+      life.show({ width, height, lookX: 0, lookY: 0, zoom: 1, turn: 0, slice: 50, home: [1, 50] }, 0)
       for (const element of [city, ...lines, ...corners]) element.removeAttribute('style')
       return
     }
@@ -132,9 +168,10 @@ export function createOpening(hero: HTMLElement) {
 
     // The camera on the city: the point it looks at (from the middle, in screens), how close it is, how far it is turned,
     // and which part of the picture a narrow screen shows (0 to 100, the hero has 50)
+    const first = FIRST[small ? 'phone' : sideways.matches ? 'sideways' : 'laptop']
     const [lookX, lookY, zoom, turn, slice] = along(
       [
-        [0, 0, 0.05, 1.6, 0, 50],
+        [0, ...first],
         [0.17, -0.17, 0.12, 2.35, 4, 14],
         [0.28, -0.2, 0.12, 2.45, 5, 10],
         [0.42, 0.2, 0.1, 2.45, -5, 88],
@@ -147,6 +184,14 @@ export function createOpening(hero: HTMLElement) {
     )
     city.style.objectPosition = `${slice}% 50%`
     city.style.transform = `translate(${-lookX * zoom * width}px, ${-lookY * zoom * height}px) perspective(${height * 1.6}px) rotateY(${turn}deg) scale(${zoom})`
+
+    life.show({ width, height, lookX, lookY, zoom, turn, slice, home: [first[2], first[4]] }, 1 - ease(part(q, 0.006, 0.075)))
+
+    // With the first scroll the airliner passes over the camera
+    const past = part(q, 0.004, PLANE_GONE)
+    fly(past < 1)
+    sky.style.transform = `translateY(${-past * past * 30}%) scale(${1 + past * 1.4})`
+    sky.parentElement!.style.opacity = String(1 - part(past, 0.45, 1))
 
     // Every line of the headline comes from the camera and hits its place in the middle of the screen, where nothing
     // covers it. Then it moves on to its place in the hero, partly behind the characters
@@ -172,5 +217,11 @@ export function createOpening(hero: HTMLElement) {
     hint.style.opacity = String(1 - part(q, 0.01, 0.07))
   }
 
-  return { draw }
+  function close() {
+    closed = true
+    plane?.close()
+    life.close()
+  }
+
+  return { draw, close }
 }

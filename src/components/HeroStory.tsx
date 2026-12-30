@@ -211,6 +211,7 @@ export default function HeroStory({ children }: Props) {
     frame = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(frame)
+      opening.close()
       scene?.close()
     }
   }, [])
