@@ -24,8 +24,8 @@ const COPY = {
     },
     {
       stat: '1st',
-      heading: "West Bengal's First MLH Hackathon",
-      text: 'We also achieved a major milestone by hosting the first-ever in-person MLH hackathon in West Bengal. The live coding sessions and electric atmosphere made it an unforgettable experience.',
+      heading: "Eastern India's 1st MLH In-Person Hackathon",
+      text: 'We also achieved a major milestone by hosting the first-ever in-person MLH hackathon in Eastern India. The live coding sessions and electric atmosphere made it an unforgettable experience.',
     },
     {
       stat: '100%',

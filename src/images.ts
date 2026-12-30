@@ -17,7 +17,7 @@ const IMAGES: Record<string, [string, number, string, number]> = {
   '/team/lead-organizer.webp': ['/4k/team/lead-organizer-1600.webp', 1391, '/4k/team/lead-organizer.webp', 3339],
   '/team/diptomoy.webp': ['/4k/team/diptomoy-1600.webp', 1600, '/4k/team/diptomoy.webp', 3840],
   '/team/swarupa.webp': ['/4k/team/swarupa-1600.webp', 1580, '/4k/team/swarupa.webp', 3792],
-  '/team/sampurna.webp': ['/4k/team/sampurna-1600.webp', 1578, '/4k/team/sampurna.webp', 3788],
+  '/team/sampurna.webp': ['/team/sampurna.webp', 1209, '/4k/team/sampurna.webp', 3840],
   '/team/parigya.webp': ['/4k/team/parigya-1600.webp', 1588, '/4k/team/parigya.webp', 3811],
   '/team/ritankar.webp': ['/team/ritankar.webp', 1403, '/4k/team/ritankar.webp', 3749],
   '/team/subhamita.webp': ['/4k/team/subhamita-1600.webp', 1580, '/4k/team/subhamita.webp', 3793],
