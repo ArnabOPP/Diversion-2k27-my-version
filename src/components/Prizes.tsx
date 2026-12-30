@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { picture } from '@/images'
+import { usePhone } from '@/usePhone'
 import './Prizes.css'
 
 const RUPEE = '₹'
@@ -28,7 +29,18 @@ const PRIZES = [
     crew: [{ src: '/prizes/sheep.webp', left: 1, width: 41, ratio: 593 / 900, depth: 7 }],
   },
 ]
-const [FIRST, SECOND, THIRD] = PRIZES
+// Phones: the billboards stand upright like the screen, on roofs that climb from third to first place
+const PHONE_PRIZES: typeof PRIZES = [
+  {
+    ...PRIZES[0], x: -4, y: 158, w: 60, h: 70, roof: 114,
+    crew: [
+      { src: '/prizes/duo.webp', left: -13, width: 126, ratio: 1360 / 1104, depth: 5 },
+      { src: '/prizes/sheep.webp', left: 60, width: 43, ratio: 593 / 900, depth: 10 },
+    ],
+  },
+  { ...PRIZES[1], x: 70, y: 80, w: 56, h: 72, roof: 36, crew: [{ src: '/prizes/girl.webp', left: -3, width: 114, ratio: 945 / 1100, depth: 7 }] },
+  { ...PRIZES[2], x: -68, y: 50, w: 56, h: 72, roof: 6, crew: [{ src: '/prizes/sheep.webp', left: 5, width: 90, ratio: 593 / 900, depth: 7 }] },
+]
 const LEVEL = 5 // stars on every billboard; `stars` of them light up, like a wanted level
 
 // Banknotes bursting out of a billboard: where each one ends up (% of its width from the middle, towards the visitor
@@ -51,9 +63,10 @@ const NEIGHBOURS = [
 // Between two shots of the same thing it drifts, otherwise it flies
 interface Shot { at: number; x: number; y: number; z: number; yaw: number; up: number; dist: number }
 const CITY_VIEW = { x: -24, y: 50, z: -35 } // left of the middle, which leaves the title room
-const on = (p: (typeof PRIZES)[number], at: number, off: number, up: number, dist: number): Shot =>
+type Prize = (typeof PRIZES)[number]
+const on = (p: Prize, at: number, off: number, up: number, dist: number): Shot =>
   ({ at, x: p.x, y: p.y, z: p.z, yaw: p.yaw + off, up, dist })
-const SHOTS: Shot[] = [
+const shots = ([FIRST, SECOND, THIRD]: Prize[]): Shot[] => [
   { at: -1, ...CITY_VIEW, yaw: 40, up: -16, dist: 340 },
   { at: 0.15, ...CITY_VIEW, yaw: 14, up: -8, dist: 262 },
   on(THIRD, 0.9, -32, 13, 116),
@@ -65,6 +78,18 @@ const SHOTS: Shot[] = [
   { at: 6.1, ...CITY_VIEW, yaw: -4, up: -6, dist: 268 },
   { at: 6.8, ...CITY_VIEW, yaw: -10, up: -9, dist: 258 },
 ]
+const SHOTS = shots(PRIZES)
+
+// Phones: straight on and a little closer, as the screen has no room at the sides, and lower down, so that the top of the
+// tower of billboards stays under the title
+const TALL_VIEW = { x: -3, y: 120, z: -35 }
+const PHONE_SHOTS: Shot[] = shots(PHONE_PRIZES).map((shot) => {
+  if (shot.at < 0) return { ...shot, ...TALL_VIEW, yaw: 34, up: -14, dist: 350 }
+  if (shot.at < 0.5) return { ...shot, ...TALL_VIEW, yaw: 12, up: -6, dist: 262 }
+  if (shot.at > 6.5) return { ...shot, ...TALL_VIEW, yaw: -8, up: -7, dist: 270 }
+  if (shot.at > 6) return { ...shot, ...TALL_VIEW, yaw: -3, up: -5, dist: 272 }
+  return { ...shot, y: shot.y - 3, dist: shot.dist * 0.93 }
+})
 const TURN_VH = 0.4 // scroll distance over which a billboard turns over
 const SLATS = 8
 const STAGGER = 0.5 // how far behind the first slat the last one runs, as a share of its own turn
@@ -76,7 +101,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const overshoot = (k: number) => 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2 // 0 to 1, a little too far and back
 const rupees = (n: number) => `${RUPEE}${n.toLocaleString('en-IN')}`
 
-function camera(t: number, spread: number) {
+function camera(t: number, spread: number, SHOTS: Shot[]) {
   let i = 1
   while (i < SHOTS.length - 1 && t > SHOTS[i].at) i++
   const [a, b] = [SHOTS[i - 1], SHOTS[i]]
@@ -107,7 +132,7 @@ function Building({ x, z, w, h, d, yaw = 0 }: { x: number; z: number; w: number;
   )
 }
 
-function Billboard({ prize: p }: { prize: (typeof PRIZES)[number] }) {
+function Billboard({ prize: p }: { prize: Prize }) {
   const legs = p.y - p.h / 2 - p.roof
   const truss = (
     <svg viewBox="0 0 40 20" preserveAspectRatio="none">
@@ -171,6 +196,8 @@ function Billboard({ prize: p }: { prize: (typeof PRIZES)[number] }) {
 // third place to second to first, each billboard turns over, its mascots rise out of it while the money counts up, and the last shot shows all three
 export default function Prizes({ id = 'prizes' }: { id?: string }) {
   const ref = useRef<HTMLElement>(null)
+  const phone = usePhone()
+  const prizes = phone ? PHONE_PRIZES : PRIZES
 
   useEffect(() => {
     const section = ref.current
@@ -182,14 +209,13 @@ export default function Prizes({ id = 'prizes' }: { id?: string }) {
     const slats = boards.map((board) => [...board.querySelectorAll<HTMLElement>('.prizes__slat')])
     const amounts = boards.map((board) => board.querySelector('strong')!)
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const narrow = window.matchMedia('(max-width: 800px)')
     let frame = 0
     let last = 0
     let current: number | null = null // scrolled distance in screen heights, trailing behind the real one
     let drawn = ''
 
     const draw = (t: number) => {
-      const view = camera(t, narrow.matches ? NARROW : 1)
+      const view = phone ? camera(t, NARROW, PHONE_SHOTS) : camera(t, 1, SHOTS)
       if (view === drawn) return
       drawn = view
       world.style.transform = view
@@ -236,7 +262,7 @@ export default function Prizes({ id = 'prizes' }: { id?: string }) {
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [phone])
 
   return (
     <section ref={ref} id={id} className="prizes">
@@ -250,10 +276,10 @@ export default function Prizes({ id = 'prizes' }: { id?: string }) {
             {NEIGHBOURS.map((b) => (
               <Building key={b.x} {...b} />
             ))}
-            {PRIZES.map((p) => (
+            {prizes.map((p) => (
               <Building key={p.place} x={p.x} z={p.z} w={p.w + 8} h={p.roof} d={34} yaw={p.yaw} />
             ))}
-            {PRIZES.map((p) => (
+            {prizes.map((p) => (
               <Billboard key={p.place} prize={p} />
             ))}
           </div>

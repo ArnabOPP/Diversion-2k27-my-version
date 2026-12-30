@@ -201,12 +201,12 @@
     width: auto;
     height: auto;
     margin: 0;
-    padding: 12vh var(--side) 5vh;
+    padding: 9vh var(--side) 0;
   }
 
   .reel__text h2 {
     margin: 0;
-    font-size: 13.5vw;
+    font-size: min(15.5vw, 7rem);
   }
 
   .reel__text h3 {
@@ -215,13 +215,13 @@
 
   .reel__text p {
     margin-bottom: 1.1rem;
-    font-size: 0.98rem;
+    font-size: 1.02rem;
   }
 
   .reel__frame,
   .reel--flat .reel__photos {
-    left: 13vw;
-    width: 74vw;
+    left: 5vw;
+    width: 90vw;
     margin-inline: auto;
   }
 
@@ -233,7 +233,7 @@
     right: 0;
     left: 0;
     top: auto;
-    bottom: 4vh;
+    bottom: calc(3vh + var(--chrome));
     align-items: center;
   }
 

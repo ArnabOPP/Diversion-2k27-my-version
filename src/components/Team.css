@@ -167,9 +167,47 @@
   filter: grayscale(0);
 }
 
+/* Phones: one card fills the screen, in the middle; Team.tsx turns the ones beside it away */
 @media (max-width: 800px) {
   .team {
-    --column: min(76vw, 42vh);
+    --column: min(80vw, calc((100vh - var(--chrome) - 9.5rem) * 0.66));
+    --gap: 0px;
+  }
+
+  .team__panel {
+    padding: 2vh 0 calc(2vh + var(--chrome));
+  }
+
+  .team__heading {
+    margin-bottom: 1.4rem;
+    font-size: min(11.6vw, 5.4rem);
+  }
+
+  .team__strip {
+    padding-inline: calc((100vw - var(--column)) / 2);
+  }
+
+  .team__column {
+    aspect-ratio: 0.66;
+    border-radius: 18px;
+    will-change: transform;
+  }
+
+  .team__label {
+    top: 6%;
+    gap: 0.3rem;
+  }
+
+  .team__role {
+    font-size: calc(var(--column) * 0.066);
+  }
+
+  .team__name {
+    font-size: calc(var(--column) * 0.14);
+  }
+
+  .team__portrait {
+    height: 74%;
   }
 }
 

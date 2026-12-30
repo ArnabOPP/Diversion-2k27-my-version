@@ -203,13 +203,19 @@
 @media (max-width: 800px) {
   .footer {
     --edge: 16px;
-    --logo-h: 7vw;
-    --logo-gap: 1.75rem;
-    padding-top: calc(21vh - var(--logo-h) - var(--logo-gap));
+    --logo-h: 8vw;
+    --logo-gap: 2rem;
+    padding-top: 9vh;
+    padding-bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  }
+
+  .footer__headline {
+    font-size: min(14.4vw, 6.5rem);
   }
 
   .footer::before {
-    --sky-w: 200vw; /* cropped at the sides, so the city stays a good size on a phone */
+    --sky-w: 260vw; /* cropped at the sides, so the city stays a good size on a phone */
+    background-image: url('/footer-skyline-phone.webp');
   }
 
   .footer__row {
@@ -224,11 +230,27 @@
     gap: 0.5rem;
   }
 
+  .footer__actions a {
+    height: 52px;
+    font-size: 0.95rem;
+  }
+
+  /* two by two, each large enough for a thumb */
   .footer__socials {
     position: static;
-    margin-top: 2.5rem;
-    font-size: 1.15rem;
-    line-height: 1.7;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 0 2.6rem;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .footer__socials li + li {
+    margin: 0;
+  }
+
+  .footer__socials a {
+    min-height: 48px;
   }
 
   .footer__wordmark {

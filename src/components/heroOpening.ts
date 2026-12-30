@@ -13,6 +13,7 @@ const END = 0.92 // of the way everything is in place, for a short rest
 const LINES = [0.55, 0.61, 0.67] // the moments the lines of the headline start
 const LINE_TIME = 0.1
 const MIDDLE_SIZE = [1.55, 1.2, 1.65] // of the lines while they are in the middle of the screen
+const PHONE_SIZE = 1.18 // the same on phones, where the headline stays one block
 const SETTLE = [0.81, 0.98] // from the headline in the middle to the finished hero
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -104,16 +105,16 @@ export function createOpening(hero: HTMLElement) {
         [0.28, 0.42, 0.42, 1.15 * close, -20, -2],
         [0.43, herOut, 0.47, close, 42, 3],
         [0.49, herOut, 0.45, 0.9 * close, 42, 3],
-        [0.62, herSide, small ? 0.6 : 0.4, aside, 24, 1],
-        [0.8, herSide - 0.015, small ? 0.6 : 0.4, aside, 16, 1],
+        [0.62, herSide, small ? 0.68 : 0.4, aside, 24, 1],
+        [0.8, herSide - 0.015, small ? 0.68 : 0.4, aside, 16, 1],
         [0.98, home('girl')[0], home('girl')[1], 1, 0, 0],
       ],
       boy: [
         [0.23, hisOut, 0.38, 1.05 * close, -44, -3],
         [0.37, small ? 0.52 : 0.55, 0.38, 1.12 * close, 9, 1.5],
         [0.48, small ? 0.56 : 0.6, 0.37, 1.08 * close, 20, 2],
-        [0.62, hisSide, small ? 0.56 : 0.34, aside, -24, -1],
-        [0.8, hisSide + 0.015, small ? 0.56 : 0.34, aside, -16, -1],
+        [0.62, hisSide, small ? 0.63 : 0.34, aside, -24, -1],
+        [0.8, hisSide + 0.015, small ? 0.63 : 0.34, aside, -16, -1],
         [0.98, home('boy')[0], home('boy')[1], 1, 0, 0],
       ],
     }
@@ -154,7 +155,7 @@ export function createOpening(hero: HTMLElement) {
       const t = part(q, LINES[i], LINES[i] + LINE_TIME)
       const away = (1 - t) ** 3 - Math.sin(t * Math.PI) * 0.05 // a little too far, and back
       const [middleX, middleY] = [line.offsetLeft + (small ? 0 : line.offsetWidth / 2), line.offsetTop + line.offsetHeight / 2]
-      const [toX, toY, large] = small ? [middleX, middleY, 1] : [width / 2, height * [0.27, 0.475, 0.68][i], MIDDLE_SIZE[i]]
+      const [toX, toY, large] = small ? [middleX, height * 0.2 + (middleY - lines[0].offsetTop) * PHONE_SIZE, PHONE_SIZE] : [width / 2, height * [0.27, 0.475, 0.68][i], MIDDLE_SIZE[i]]
       const rest = 1 - settled
       line.style.opacity = String(clamp(t * 3))
       line.style.transform =

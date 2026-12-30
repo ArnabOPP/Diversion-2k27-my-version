@@ -150,7 +150,7 @@ export default function HallOfFame({ id = 'hall-of-fame' }: { id?: string }) {
           {MISSIONS.map((m) => (
             <img
               key={m.photo}
-              {...picture(m.photo, '(max-width: 800px) 480px, max(100vw, 150vh)')}
+              {...picture(m.photo, '(max-width: 800px) 400px, max(100vw, 150vh)')}
               alt=""
               style={{ objectPosition: m.focus }}
             />

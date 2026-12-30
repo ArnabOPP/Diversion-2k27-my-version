@@ -92,10 +92,10 @@ export default function AboutReel({ id = 'about' }: { id?: string }) {
     }
 
     const updateTrail = (now: number, dt: number) => {
-      // no mouse on touch screens: the liquid wanders over the current photo by itself
+      // no mouse on touch screens: a larger pool of colour wanders over the current photo by itself
       const t = now / 1000
       const target = noHover.matches && !calm.matches
-        ? { x: box.centerX + Math.sin(t * 0.9) * box.halfWidth * 0.62, y: box.height / 2 - position + current * box.pitch + Math.sin(t * 1.35) * box.photoHeight * 0.36 }
+        ? { x: box.centerX + Math.sin(t * 0.9) * box.halfWidth * 0.5, y: box.height / 2 - position + current * box.pitch + Math.sin(t * 1.35) * box.photoHeight * 0.2 }
         : pointer
       if (target) {
         head ??= { ...target }
@@ -106,7 +106,7 @@ export default function AboutReel({ id = 'about' }: { id?: string }) {
       presence += ((target ? 1 : 0) - presence) * (1 - Math.exp(-6 * dt))
       if (!target && presence < 0.02) head = null
 
-      const radius = clamp(box.height * 0.085, 42, 95) * presence
+      const radius = (noHover.matches ? box.photoHeight * 0.34 : clamp(box.height * 0.085, 42, 95)) * presence
       if (head) past.unshift({ ...head, r: radius, t })
       past = past.filter((p) => t - p.t < TRAIL_LIFE)
 
@@ -238,7 +238,7 @@ export default function AboutReel({ id = 'about' }: { id?: string }) {
           <ul className="reel__photos">
             {PHOTOS.map((photo) => (
               <li key={photo.name}>
-                <img {...picture(photo.file, '(max-width: 800px) 74vw, 31vw')} alt={photo.alt} loading="lazy" />
+                <img {...picture(photo.file, '(max-width: 800px) 90vw, 31vw')} alt={photo.alt} loading="lazy" />
               </li>
             ))}
           </ul>

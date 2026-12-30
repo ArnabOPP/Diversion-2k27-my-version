@@ -1,7 +1,27 @@
 /* Mobile version. Everything here lives inside a max-width media query, so the desktop layout is untouched.
    Imported last in main.tsx so it wins over the component styles. */
 
+/* On a phone 100vh is the screen without the browser's bars, and the bar at the bottom lies over the page until it slides
+   away. --chrome is what it may cover: full screens stay 100vh, so nothing jumps, and what stands at the bottom of one
+   keeps this far clear of it */
+:root {
+  --chrome: 0px;
+}
+
+@supports (height: 100svh) {
+  @media (max-width: 800px) {
+    :root {
+      --chrome: calc(100vh - 100svh);
+    }
+  }
+}
+
 @media (max-width: 800px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   /* Nothing may widen the page: a phone browser would otherwise zoom out to fit the overflowing content.
      `clip` (not `hidden`) so the page keeps working with position: sticky. */
   html,
@@ -16,27 +36,17 @@
     width: min(58vw, 260px);
   }
 
-  /* ---------- Header: logo and menu button ---------- */
+  /* ---------- Header: logos and menu button, and a row of links under them ---------- */
   :root {
-    --bar-top: 2.4vh;
-    --bar-height: 10.4vw;
+    --bar-top: 1.6vh;
+    --bar-height: max(44px, 10.4vw);
+    --opening: 3; /* the opening of the hero, in screens: fewer swipes than on a laptop */
   }
 
   .site-header__logo {
     left: 4%;
     margin-top: 0.43vw;
     width: 31vw;
-  }
-
-  .hero__coming {
-    left: 6%;
-    bottom: 9%;
-    font-size: 3vw;
-  }
-
-  .hero__coming--venue {
-    left: auto;
-    right: 6%;
   }
 
   .site-header__partners {
@@ -52,24 +62,25 @@
     height: 7.2vw;
   }
 
-  /* a row of its own under the logos */
   .site-header__links {
     left: 4%;
     right: 4%;
     top: calc(var(--bar-top) + var(--bar-height));
     height: auto;
     justify-content: center;
-    gap: 6vw;
+    gap: 2vw;
   }
 
   .site-header__links a {
-    font-size: 4.2vw;
+    padding: 0.7rem 2.6vw; /* easy to hit with a thumb */
+    font-size: clamp(1.05rem, 4.8vw, 1.9rem);
   }
 
   .site-header__menu {
-    right: 5%;
-    width: 9vw;
-    min-width: 32px;
+    right: 3%;
+    width: calc(9vw + 16px);
+    min-width: 48px;
+    padding-inline: 8px;
     gap: 6px;
     filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.35)); /* stays readable over the bright sky */
   }
@@ -86,25 +97,60 @@
   }
 
   .hero__line--kolkata {
-    top: 11%;
-    font-size: 21vw;
+    top: 15%;
+    font-size: min(22.5vw, 12vh);
   }
 
   .hero__line--ready {
-    top: 23.5%;
-    font-size: 12.5vw;
+    top: calc(15% + min(21.5vw, 11.5vh));
+    font-size: min(13.4vw, 7.15vh);
   }
 
   .hero__line--diversion {
-    top: 30%;
-    font-size: 17.5vw;
+    top: calc(15% + min(33.2vw, 17.7vh));
+    font-size: min(18.8vw, 10vh);
   }
 
+  /* the two grow with the height of the screen: they reach up to the headline, but it never covers their eyes */
   .hero__chars {
     left: 50%;
-    width: 120vw;
+    width: 63vh;
     height: auto;
     max-width: none;
+  }
+
+  /* the dates and the venue side by side, above the button */
+  .hero__coming {
+    left: 5%;
+    bottom: calc(3vh + var(--chrome) + 68px);
+    font-size: clamp(1rem, 4.5vw, 1.9rem);
+  }
+
+  .hero__coming--venue {
+    left: auto;
+    right: 5%;
+  }
+
+  .hero__apply {
+    bottom: calc(3vh + var(--chrome));
+    width: min(90%, 440px);
+  }
+
+  .hero__apply-link {
+    width: 100%;
+    height: 54px;
+    border-radius: 10px;
+  }
+
+  .hero__scroll {
+    bottom: calc(4% + var(--chrome));
+  }
+}
+
+/* The page then starts with the finished hero (this has to come after the length above) */
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+  :root {
+    --opening: 0;
   }
 }
 
@@ -183,7 +229,7 @@
 @media (max-width: 800px) {
   /* ---------- Menu: bigger touch targets ---------- */
   .menu__list a {
-    font-size: min(1.9rem, calc((100vh - 10rem) / 17.6)); /* room for 11 rows of 1.6em: always fits under the heading */
+    font-size: min(1.9rem, calc((100svh - 10rem) / 17.6)); /* room for 11 rows of 1.6em: always fits under the heading */
     line-height: 1.6;
     padding: 0;
   }
@@ -192,6 +238,57 @@
 /* A phone held sideways: the menu heading is shorter there (Menu.css) */
 @media (max-width: 800px) and (max-height: 500px) {
   .menu__list a {
-    font-size: calc((100vh - 5rem) / 17.6);
+    font-size: calc((100svh - 5rem) / 17.6);
+  }
+}
+
+/* A phone held sideways gets the laptop's layout; where that needs more height than there is, some things make room */
+@media (min-width: 801px) and (max-height: 500px) {
+  .reel__facts {
+    display: none; /* the hero already shows both */
+  }
+
+  .reel__text {
+    padding-top: 9vh;
+  }
+
+  .reel__text p {
+    margin-bottom: 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .reel__index button {
+    padding-block: 0;
+  }
+
+  /* the scroll goes through the missions; the list of names would lie under the words */
+  .hall__menu ol {
+    display: none;
+  }
+
+  .hall__menu {
+    top: 7vh;
+  }
+
+  .hall__result {
+    left: var(--side);
+  }
+
+  .hero-story__panel p {
+    bottom: 5vh;
+    font-size: 1rem;
+  }
+
+  .team__label {
+    top: 6%;
+  }
+
+  .team__role {
+    font-size: 0.75rem;
+  }
+
+  .team__name {
+    font-size: 1.2rem;
   }
 }

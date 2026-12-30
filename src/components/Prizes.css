@@ -474,11 +474,16 @@
   clip-path: inset(50%);
 }
 
-/* Phones: a closer billboard, and the city pushed together so all of it fits */
+/* Phones: upright billboards (PHONE_PRIZES in Prizes.tsx), and the city pushed together so all of it fits */
 @media (max-width: 800px) {
   .prizes {
     --u: 1.28vw;
     --spread: 0.62; /* NARROW in Prizes.tsx */
+  }
+
+  /* the middle of what the browser's bars leave free */
+  .prizes__world {
+    top: calc(50% - var(--chrome) / 2);
   }
 
   /* the camera passes closer to the other billboards here, so their banknotes are gone by then */
@@ -486,17 +491,37 @@
     opacity: clamp(0, min(var(--burst) * 12, (1 - var(--burst)) * 6), 1);
   }
 
+  .prizes__board .prizes__words {
+    text-align: center;
+  }
+
+  .prizes__words p {
+    font-size: calc(8 * var(--c));
+  }
+
+  .prizes__words strong {
+    font-size: calc(24 * var(--c));
+  }
+
+  .prizes__poster--rank {
+    font-size: calc(46 * var(--c));
+  }
+
   .prizes__header {
+    top: 5vh;
+    right: 1.25rem;
     left: 1.25rem;
+    text-align: center;
   }
 
   .prizes__header h2 {
-    font-size: min(16vw, 9vh);
+    font-size: min(17.5vw, 9.5vh);
   }
 
   .prizes__header p {
-    margin-top: 0.6rem;
-    font-size: 1.05rem;
+    margin: 0.5rem auto 0;
+    font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+    text-wrap: balance;
   }
 }
 

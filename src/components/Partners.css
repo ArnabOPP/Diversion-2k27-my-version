@@ -120,3 +120,27 @@
   background: #f3cfae;
   transform: translateY(-2px);
 }
+
+@media (max-width: 800px) {
+  .partners__community-title {
+    margin-top: 4.5rem;
+    font-size: min(12vw, 5rem);
+  }
+
+  .partners .partners__community-title + .about__tagline {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    text-wrap: balance;
+  }
+
+  .partners__ticker {
+    margin-top: 2rem;
+  }
+
+  .partners__apply {
+    margin-top: 2.2rem;
+    padding-inline: 1.3em;
+    font-size: clamp(0.92rem, 4vw, 1.05rem);
+    white-space: nowrap;
+  }
+}

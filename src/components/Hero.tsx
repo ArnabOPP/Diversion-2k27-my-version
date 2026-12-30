@@ -11,6 +11,9 @@ const DEVFOLIO_URL = `https://${DEVFOLIO_SLUG}.devfolio.co`
 // Set this to true to use the official embed instead.
 const USE_DEVFOLIO_EMBED = false
 
+// Phones, upright or sideways
+const SMALL_SCREEN = '(max-width: 800px), (max-height: 500px)'
+
 const asset = (name: string) => encodeURI(`/${name}`)
 
 export default function Hero() {
@@ -30,7 +33,11 @@ export default function Hero() {
 
   return (
     <section className="hero">
-      <img className="hero__bg" src={asset('hero bg.png')} alt="" />
+      {/* phones get a lighter file of the same picture */}
+      <picture>
+        <source media={SMALL_SCREEN} srcSet="/hero-bg-phone.webp" />
+        <img className="hero__bg" src={asset('hero bg.png')} alt="" />
+      </picture>
 
       <div className="hero__content">
         <h1 className="hero__text" aria-label="Kolkata. Get ready for Diversion">
@@ -39,7 +46,10 @@ export default function Hero() {
           <span className="hero__line hero__line--diversion">DIVERSION</span>
         </h1>
 
-        <img className="hero__chars" {...picture('/boygirl.png', '(max-width: 800px) 100vw, 82vh')} alt="" />
+        <picture>
+          <source media={SMALL_SCREEN} srcSet="/hero-duo-phone.webp" />
+          <img className="hero__chars" {...picture('/boygirl.png', '82vh')} alt="" />
+        </picture>
         {/* the same two, apart, for the opening (heroOpening.ts) */}
         {['boy', 'girl'].map((who) => (
           <div key={who} className={`hero__actor hero__actor--${who}`} aria-hidden="true">

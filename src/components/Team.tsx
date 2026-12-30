@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import TeamPortrait, { type Look } from './TeamPortrait'
 import { picture } from '@/images'
+import { PHONE } from '@/usePhone'
 import './Team.css'
 
 interface Member {
@@ -47,6 +48,8 @@ export default function Team({ id = 'team' }: { id?: string }) {
     const stage = stageRef.current!
     const strip = stripRef.current!
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const phone = window.matchMedia(PHONE)
+    const columns = [...strip.children] as HTMLElement[]
 
     let at = 0 // where the strip is
     let goal = 0 // where it is heading
@@ -82,7 +85,6 @@ export default function Team({ id = 'team' }: { id?: string }) {
 
     // The column under a point of the stage becomes the active one; it stays active when the pointer leaves
     const activateAt = (stageX: number) => {
-      const columns = strip.children as HTMLCollectionOf<HTMLElement>
       for (let i = 0; i < columns.length; i++) {
         const left = columns[i].offsetLeft - at * travel()
         if (stageX >= left && stageX < left + columns[i].offsetWidth) return setActive(i)
@@ -100,6 +102,12 @@ export default function Team({ id = 'team' }: { id?: string }) {
       const stripMoving = Math.abs(goal - at) * reach() > 0.1
       if (!stripMoving) at = goal
       strip.style.transform = `translate3d(${-at * travel()}px, 0, 0)`
+      // Phones: the cards beside the one in the middle turn away from it, like a carousel
+      columns.forEach((column, i) => {
+        const off = clamp(i - at * LAST, -1.3, 1.3)
+        column.style.transform =
+          phone.matches && !calm.matches ? `perspective(900px) translate3d(${-off * 20}%, 0, ${-Math.abs(off) * 130}px) rotateY(${-off * 38}deg)` : ''
+      })
       if (mouse) activateAt(mouse.x)
       else if (!picked) activateByProgress()
 
@@ -272,7 +280,7 @@ export default function Team({ id = 'team' }: { id?: string }) {
                       <span className="team__name">{member.name}</span>
                     </span>
                     {member.photo ? (
-                      <img className="team__portrait team__portrait--photo" {...picture(`/${member.photo}`, '(max-width: 800px) 76vw, 26vw')} alt="" draggable={false} />
+                      <img className="team__portrait team__portrait--photo" {...picture(`/${member.photo}`, '(max-width: 800px) 84vw, 26vw')} alt="" draggable={false} />
                     ) : (
                       <TeamPortrait look={member.look} />
                     )}

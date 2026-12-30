@@ -146,14 +146,15 @@
   clip-path: inset(50%);
 }
 
+/* Phones: one centred column. A big number, the picture as wide as the screen allows, the text on the ground below it */
 @media (max-width: 800px) {
-  .hero-story__flat {
-    --size: min(86vw, 38vh);
-    top: 46%;
+  .hero-story__layer--story {
+    --ground: calc(16vh + var(--chrome));
   }
 
-  .hero-story__layer--story {
-    --ground: 20vh;
+  .hero-story__flat {
+    --size: min(100vw, calc((100vh - var(--chrome)) * 0.52));
+    top: calc(53.5% - var(--chrome) / 2);
   }
 
   .hero-story__skyline {
@@ -161,13 +162,36 @@
     max-width: none;
   }
 
+  /* as wide as its words, so that the line between two steps carries it from the right place */
   .hero-story__heading {
-    top: 10vh;
+    right: 0;
+    left: 0;
+    top: 6vh;
+    width: max-content;
+    margin-inline: auto;
+    text-align: center;
+    transform-origin: 50% 50%;
+  }
+
+  .hero-story__heading b {
+    font-size: min(23vw, 13vh);
+    margin-bottom: 0.06em;
+  }
+
+  .hero-story__heading strong {
+    font-size: min(9.4vw, 5.4vh);
   }
 
   .hero-story__panel p {
-    bottom: 9vh;
-    font-size: 1.35rem;
+    right: 0;
+    left: 0;
+    bottom: calc(5vh + var(--chrome));
+    width: min(17em, 86vw);
+    margin-inline: auto;
+    font-size: clamp(1.1rem, 4.8vw, 1.6rem);
+    text-align: center;
+    text-wrap: balance;
+    transform-origin: 50% 50%;
   }
 }
 
@@ -175,13 +199,5 @@
 @media (min-width: 801px) {
   .hero-story__panel {
     z-index: 2;
-  }
-}
-
-/* Short phones: a little more room under the three-line heading */
-@media (max-width: 800px) and (max-height: 700px) {
-  .hero-story__flat {
-    --size: min(86vw, 35vh);
-    top: 48%;
   }
 }

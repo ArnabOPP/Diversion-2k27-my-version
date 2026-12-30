@@ -142,30 +142,36 @@
 
 @media (max-width: 800px) {
   .about.faq {
-    padding-block: 5vh;
+    min-height: calc(100vh - var(--chrome));
+    padding-block: 9vh;
   }
 
   .faq__inner {
     grid-template-columns: 1fr;
-    gap: 0.5rem;
+    gap: 1.5rem;
   }
 
   .faq__inner .about__tagline {
-    margin: 1rem 0;
+    margin: 0.8rem 0 0;
   }
 
   .faq__row {
-    height: max(132px, 15.5vh);
-    padding-right: 2.6rem;
+    height: auto; /* a tap opens it, so it may push the others down */
+    min-height: 84px;
+    padding-block: 1.6rem;
+    padding-right: 2.8rem;
   }
 
   .faq__q {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
 
   .faq__a {
-    font-size: 0.88rem;
-    line-height: 1.4;
+    font-size: 1rem;
+  }
+
+  .faq__icon {
+    top: calc(42px - 0.55rem); /* beside the question, also when it is open */
   }
 }
 
